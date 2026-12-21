@@ -210,7 +210,7 @@ body.sheet-open .sheet{transform:translateY(0)}
     <button class="clr" id="clr" aria-label="مسح">✕</button>
   </div>
 
-  <div class="section-head"><h2>البرامج</h2><span class="count">٤</span><span class="rule"></span></div>
+  <div class="section-head"><h2>البرامج</h2><span class="count">٥</span><span class="rule"></span></div>
   <main class="list" id="list">
     <article class="card" data-search="وِرد مصحف كامل وأذكار وسبحة ومواقيت صلاة، وبيشتغل من غير نت. مصحف وأذكار وسبحة ومواقيت صلاة">
       <img class="app-icon" src="icon-wird.png" alt="أيقونة وِرد" loading="lazy">
@@ -279,11 +279,28 @@ body.sheet-open .sheet{transform:translateY(0)}
           <a class="btn-more" href="targemo.html">التفاصيل ←</a>
         </div>
       </div>
+    </article>
+    <article class="card" data-search="ملفي حوّل أي حاجة لـPDF على تليفونك: صور، وورد، بوربوينت، نص، CSV، أو صفحة ويب — من غير رفع. حوّل أي حاجة لـPDF على جهازك">
+      <img class="app-icon" src="icon-melfy.png" alt="أيقونة ملفي" loading="lazy">
+      <div class="app-body">
+        <h3><a href="melfy.html">ملفي</a></h3>
+        <p>حوّل أي حاجة لـPDF على تليفونك: صور، وورد، بوربوينت، نص، CSV، أو صفحة ويب — من غير رفع.</p>
+        <div class="meta">
+          <span class="pill live" data-count="opens-melfy" hidden></span>
+          <span class="pill">آخر تحديث: 21 ديسمبر 2026</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-open" href="https://a05629094-cloud.github.io/melfy/" onclick="window.aslanCount&&aslanCount.hit('opens-melfy')">افتح</a>
+          <button class="btn btn-install" data-app="ملفي" data-url="https://a05629094-cloud.github.io/melfy/">ثبّت</button>
+          <button class="btn btn-mini" aria-label="مشاركة ملفي على واتساب" onclick="aslanShare('ملفي','https://a05629094-cloud.github.io/melfy/',event)">↗</button>
+          <a class="btn-more" href="melfy.html">التفاصيل ←</a>
+        </div>
+      </div>
     </article></main>
   <p class="empty" id="empty">مفيش برنامج بالاسم ده.</p>
 
   <div class="section-head" style="margin-top:22px"><h2>الجديد</h2><span class="rule"></span></div>
-  <div class="new"><a class="new-row" href="derasaty.html"><img src="icon-derasaty.png" alt=""><span class="nm">دراستي</span><span class="dt">21 ديسمبر 2026</span></a><a class="new-row" href="targemo.html"><img src="icon-targemo.png" alt=""><span class="nm">ترجمو</span><span class="dt">21 ديسمبر 2026</span></a><a class="new-row" href="wird.html"><img src="icon-wird.png" alt=""><span class="nm">وِرد</span><span class="dt">20 ديسمبر 2026</span></a><a class="new-row" href="modaty.html"><img src="icon-modaty.png" alt=""><span class="nm">موداتي</span><span class="dt">20 ديسمبر 2026</span></a></div>
+  <div class="new"><a class="new-row" href="derasaty.html"><img src="icon-derasaty.png" alt=""><span class="nm">دراستي</span><span class="dt">21 ديسمبر 2026</span></a><a class="new-row" href="targemo.html"><img src="icon-targemo.png" alt=""><span class="nm">ترجمو</span><span class="dt">21 ديسمبر 2026</span></a><a class="new-row" href="melfy.html"><img src="icon-melfy.png" alt=""><span class="nm">ملفي</span><span class="dt">21 ديسمبر 2026</span></a><a class="new-row" href="wird.html"><img src="icon-wird.png" alt=""><span class="nm">وِرد</span><span class="dt">20 ديسمبر 2026</span></a><a class="new-row" href="modaty.html"><img src="icon-modaty.png" alt=""><span class="nm">موداتي</span><span class="dt">20 ديسمبر 2026</span></a></div>
 
   <div class="section-head" style="margin-top:22px"><h2>عندك فكرة برنامج؟</h2><span class="rule"></span></div><div class="review"><input type="text" id="sugName" maxlength="80" placeholder="اسم البرنامج اللي نفسك فيه"><textarea id="sugWhy" maxlength="500" placeholder="اكتب فكرته في سطرين (اختياري)"></textarea><button class="btn btn-open" type="button" onclick="aslanSuggest()">ابعت الاقتراح</button><p class="note" id="sugNote">الاقتراح بيوصل لصانع التطبيقات بس.</p></div><script>function aslanSuggest(){var n=document.getElementById("sugName"),w=document.getElementById("sugWhy"),t=document.getElementById("sugNote");if(!n.value.trim()){t.className="note";t.textContent="اكتب اسم البرنامج الأول.";return;}var b=new URLSearchParams();b.set("app","suggest");b.set("rating","5");b.set("name",n.value.slice(0,80));b.set("comment","اقتراح برنامج: "+n.value.slice(0,80)+(w.value.trim()?(" - "+w.value.slice(0,500)):""));fetch('https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec',{method:"POST",body:b}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){n.value="";w.value="";t.className="note ok";t.textContent="وصلنا اقتراحك، شكرًا!";}else{t.className="note";t.textContent="مقدرناش نبعت، جرّب تاني.";}}).catch(function(){t.className="note";t.textContent="مفيش نت دلوقتي، جرّب تاني.";});}</script>
 
