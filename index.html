@@ -7,12 +7,12 @@
 <meta name="description" content="Aslan Store: كل برامج علي أحمد في صفحة واحدة. افتحها أو ثبّتها على الموبايل.">
 <meta name="theme-color" content="#0B1B2B">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="store-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="store-192.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aslan Store">
 <meta property="og:description" content="كل برامج علي أحمد في مكان واحد.">
-<meta property="og:image" content="https://a05629094-cloud.github.io/aslan-store/og-image.png">
+<meta property="og:image" content="https://a05629094-cloud.github.io/aslan-store/og-image-2.png">
 <style>
 @font-face{font-family:'Cairo';src:url('cairo-arabic.woff2') format('woff2');font-weight:200 1000;font-display:swap}
 :root{
@@ -30,10 +30,8 @@ body{
   padding-bottom:env(safe-area-inset-bottom);
 }
 .wrap{max-width:620px;margin:0 auto;padding:0 16px 28px}
-.hero{position:relative;text-align:center;padding:34px 4px 22px}
-.hero::before{content:"";position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:260px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(201,169,106,.16),rgba(201,169,106,0));pointer-events:none}
-.mark{width:104px;height:104px;display:block;margin:0 auto 8px}
-.wordmark{font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:30px;font-weight:800;letter-spacing:.01em;color:var(--navy);margin:2px 0 4px;line-height:1.15}
+.hero{text-align:center;padding:46px 4px 24px}
+.wordmark{font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:34px;font-weight:800;letter-spacing:.01em;color:var(--navy);margin:0 0 6px;line-height:1.2}
 .tagline{margin:0;font-size:13.5px;line-height:1.9;color:var(--muted)}
 .creator{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:12.5px;color:var(--navy);font-weight:600;box-shadow:0 1px 2px rgba(11,27,43,.05)}
 .creator img{width:26px;height:26px;border-radius:50%;display:block}
@@ -74,14 +72,13 @@ body{
 body.sheet-open{overflow:hidden}
 body.sheet-open .scrim{opacity:1}
 body.sheet-open .sheet{transform:translateY(0)}
-@media (min-width:560px){.hero{padding-top:44px}.mark{width:118px;height:118px}.wordmark{font-size:34px}}
+@media (min-width:560px){.hero{padding-top:60px}.wordmark{font-size:38px}}
 @media (prefers-reduced-motion:reduce){.sheet,.scrim{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <img class="mark" src="aslan-mark.png" alt="أصلان" width="104" height="104">
     <h1 class="wordmark">Aslan Store</h1>
     <p class="tagline">كل برامج علي أحمد في مكان واحد</p>
     <div class="creator"><img src="ali-badge.png" alt="">صانع التطبيقات: علي أحمد</div>
