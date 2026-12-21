@@ -1,5 +1,5 @@
-const CACHE='aslan-store-v3';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./cairo-arabic.woff2','./ali-badge.png','./store-192.png','./store-512.png','./icon-wird.png','./icon-derasaty.png','./icon-modaty.png'];
+const CACHE='aslan-store-v4';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./cairo-arabic.woff2','./ali-badge.png','./store-icon-192.png','./store-icon-512.png','./icon-wird.png','./icon-derasaty.png','./icon-modaty.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));
 });
