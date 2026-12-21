@@ -1,7 +1,7 @@
-const CACHE='aslan-store-v5';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./cairo-arabic.woff2','./creator-badge.png','./store-icon-192.png','./store-icon-512.png','./icon-wird.png','./icon-derasaty.png','./icon-modaty.png'];
+const CACHE='aslan-store-v6';
+const ASSETS=['./','./index.html','./cairo-arabic.woff2','./creator-badge.png'];
 self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c=>Promise.all(ASSETS.map(u=>fetch(new Request(u,{cache:'reload'})).then(r=>c.put(u,r))))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
   e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
