@@ -244,6 +244,46 @@ body.sheet-open .sheet{transform:translateY(0)}
 .addapp .pv iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:14px;background:#fff}
 .addapp .note2{font-size:12px;color:var(--muted);line-height:1.9;margin:8px 0 0}
 </style>
+<div class="section-head" style="margin-top:22px"><h2>برامج مقدَّمة</h2><span class="rule"></span></div>
+<div class="msgs">
+  <p class="mempty" id="subsEmpty">جارٍ التحميل…</p>
+  <div id="subsList"></div>
+</div>
+<script>
+(function(){
+  var EP='https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec', KEY='1f19785a8cbf4aab139c9a52';
+  var list=document.getElementById('subsList'), empty=document.getElementById('subsEmpty');
+  if(!list||!empty) return;
+  function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function badge(s){ return s==='منشور'?'<span class="badge idea">منشور</span>':(s==='مرفوض'?'<span class="badge prob">مرفوض</span>':'<span class="badge">منتظر</span>'); }
+  function render(a){
+    if(!a||!a.length){ list.innerHTML=''; empty.hidden=false; empty.textContent='لسه مفيش برامج مقدَّمة.'; return; }
+    empty.hidden=true;
+    list.innerHTML=a.map(function(x){
+      return '<div class="msg" data-row="'+x.row+'">'
+        +'<div class="mtop">'+badge(x.s)+'<b>'+esc(x.ar)+'</b><span class="md">'+esc(x.en)+'</span></div>'
+        +'<p class="mx">'+esc(x.x)+'</p>'
+        +'<div class="mmeta"><span>الاسم: '+esc(x.n||'—')+'</span>'+(x.e?'<span>الإيميل: '+esc(x.e)+'</span>':'')+'</div>'
+        +'<div class="mmeta"><a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.u)+'</a></div>'
+        +'<div style="display:flex;gap:8px;margin-top:10px">'
+        +'<button class="btn btn-open msbtn" type="button" data-row="'+x.row+'" data-status="منشور">انشر</button>'
+        +'<button class="btn btn-install msbtn" type="button" data-row="'+x.row+'" data-status="مرفوض">ارفض</button>'
+        +'</div></div>';
+    }).join('');
+  }
+  function load(){ fetch(EP+'?key='+encodeURIComponent(KEY),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){ render((d&&d.subs)||[]); }).catch(function(){ empty.hidden=false; empty.textContent='مفيش نت دلوقتي.'; }); }
+  list.addEventListener('click',function(e){
+    var b=e.target;
+    while(b&&b!==list&&!(b.className&&String(b.className).indexOf('msbtn')>=0)) b=b.parentNode;
+    if(!b||b===list) return;
+    var row=b.getAttribute('data-row'), st=b.getAttribute('data-status');
+    b.disabled=true; b.textContent='…';
+    var body=new URLSearchParams(); body.set('action','status'); body.set('row',row); body.set('status',st); body.set('key',KEY);
+    fetch(EP,{method:'POST',body:body}).then(function(r){ return r.json(); }).then(function(d){ if(d&&d.ok) load(); else { b.disabled=false; b.textContent=(st==='منشور'?'انشر':'ارفض'); } }).catch(function(){ b.disabled=false; b.textContent=(st==='منشور'?'انشر':'ارفض'); });
+  });
+  load();
+})();
+</script>
 <div class="section-head" style="margin-top:22px"><h2>إضافة برنامج جديد</h2><span class="rule"></span></div>
 <div class="addapp" id="addApp">
   <label>اسم البرنامج بالعربي</label>
