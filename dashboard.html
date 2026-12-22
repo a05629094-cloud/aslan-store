@@ -651,7 +651,7 @@ body.sheet-open .sheet{transform:translateY(0)}
       if(!v){ msgEl('اكتب الكود الأول.'); return; }
       sha(v).then(function(h){
         var local=h===g(CODE);
-        if(local){ unlock(); return; }
+        if(local){ postDash(h); unlock(); return; }
         postDash(h).then(function(r){
           if(r&&r.ok===true){ s(CODE,h); d(FAILS); d(UNTIL); unlock(); return; }
           var f=(parseInt(g(FAILS)||'0',10)||0)+1; s(FAILS,String(f));
@@ -718,7 +718,10 @@ body.sheet-open .sheet{transform:translateY(0)}
   }
   window.aslanLock=function(){ lockNow(false); };
 
-  if(g(CODE)){ if(lockLeft()>0) showLocked(); else showUnlock({text:'',ok:true}); }
+  if(g(CODE)){
+    if(lockLeft()>0) showLocked(); else showUnlock({text:'',ok:true});
+    dashInfo().then(function(d){ if(d && !d.dashSet) postDash(g(CODE)); });
+  }
   else{
     root.innerHTML='<div class="lockcard"><p class="sub">بنجهّز اللوحة…</p></div>'; root.hidden=false;
     dashInfo().then(function(d){
