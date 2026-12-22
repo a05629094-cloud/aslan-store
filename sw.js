@@ -1,4 +1,4 @@
-const CACHE='aslan-store-v12';
+const CACHE='aslan-store-v13';
 const ASSETS=['./','./index.html','./wird.html','./derasaty.html','./modaty.html','./targemo.html','./melfy.html','./updates.html','./cairo-arabic.woff2','./creator-badge.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>Promise.all(ASSETS.map(u=>fetch(new Request(u,{cache:'reload'})).then(r=>c.put(u,r)).catch(()=>{})))).then(()=>self.skipWaiting()));
@@ -11,6 +11,10 @@ self.addEventListener('fetch',e=>{
   if(req.method!=='GET') return;
   let u; try{u=new URL(req.url);}catch(_){return;}
   if(u.origin!==location.origin) return;
+  if(u.pathname.endsWith('/dashboard.html')||u.pathname.endsWith('/sw.js')){
+    e.respondWith(fetch(new Request(req.url,{cache:'no-store'})).catch(()=>caches.match(req)));
+    return;
+  }
   e.respondWith(
     caches.match(req).then(hit=>hit||fetch(req).then(res=>{
       const copy=res.clone();
