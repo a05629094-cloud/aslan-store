@@ -312,7 +312,7 @@ body.sheet-open .sheet{transform:translateY(0)}
 
   <div class="section-head" style="margin-top:22px"><h2>برامج المشاركين</h2><span class="rule"></span></div>
   <div id="studentsWrap" hidden><div class="reviews" id="studentsList"></div></div>
-  <div class="suggest" style="margin-top:10px"><p>عندك برنامج ويب وعايزه في الأستور؟</p><a class="btn btn-install" href="submit.html">ضيف برنامجك</a></div>
+  <div class="suggest" style="margin-top:10px"><p>عندك برنامج ويب وعايزه في الأستور؟</p><a class="btn btn-open" id="goSubmit" href="submit.html">ضيف برنامجك</a></div>
   <script>(function(){
     var EP='https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec';
     var w=document.getElementById('studentsWrap'), l=document.getElementById('studentsList');
@@ -410,6 +410,7 @@ function aslanShare(name,url,ev){
   document.getElementById('sheetClose').addEventListener('click', closeSheet);
   scrim.addEventListener('click', closeSheet);
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSheet(); });
+  var gs=document.getElementById('goSubmit'); if(gs && /pages\.dev$/.test(location.hostname)) gs.setAttribute('href','submit');
   if('serviceWorker' in navigator){
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
