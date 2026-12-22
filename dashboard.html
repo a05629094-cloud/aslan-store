@@ -254,7 +254,6 @@ body.sheet-open .sheet{transform:translateY(0)}
 </div>
 <script>
 (function(){
-  var TPL = window.__APP_TPL__ || '';
   var ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
   function slugify(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
@@ -270,7 +269,8 @@ body.sheet-open .sheet{transform:translateY(0)}
   document.getElementById('naEn').addEventListener('input',function(){var s=slugify(this.value);document.getElementById('naSlugHint').textContent='اسم الملف: '+(s?s+'.html':'—')});
 
   function buildPage(v){
-    var h=TPL;
+    var h=window.__APP_TPL__||'';
+    if(!h){alert('القالب مش محمّل، حدّث الصفحة وجرّب تاني.');return ''}
     var feats=v.feats.map(function(f){return '<li>'+esc(f)+'</li>'}).join('');
     var hows=v.hows.map(function(f){return '<li>'+esc(f)+'</li>'}).join('');
     var descs=v.descs.map(function(f){return '<p>'+esc(f)+'</p>'}).join('');
