@@ -588,6 +588,17 @@ body.sheet-open .sheet{transform:translateY(0)}
   function shell(inner){ root.innerHTML='<div class="lockcard">'+inner+'</div>'; root.hidden=false; }
   function msgEl(txt,ok){ var m=document.getElementById('lockMsg'); if(m){ m.textContent=txt||''; m.className='msg'+(ok?' ok':''); } }
 
+  function postDash(h){
+    try{
+      var b=new URLSearchParams(); b.set('action','dash'); b.set('hash',h);
+      return fetch(EP,{method:'POST',body:b}).then(function(r){return r.json()}).catch(function(){return {offline:true}});
+    }catch(e){ return Promise.resolve({offline:true}); }
+  }
+  function dashInfo(){
+    try{ return fetch(EP+'?dash=1',{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return null}); }
+    catch(e){ return Promise.resolve(null); }
+  }
+
   function showSetup(info){
     shell('<h2>تحديد كود اللوحة</h2><p class="sub">اللوحة دي خاصة بك. حدّد كود من ٤ لـ٨ أرقام أو حروف، وهيتطلب منك كل مرة تفتحها.</p>'
       +'<label>الكود الجديد</label><input id="lkA" type="password" inputmode="text" autocomplete="new-password" maxlength="8">'
@@ -598,7 +609,12 @@ body.sheet-open .sheet{transform:translateY(0)}
       var a=document.getElementById('lkA').value.trim(), b=document.getElementById('lkB').value.trim();
       if(!/^[0-9A-Za-z]{4,8}$/.test(a)){ msgEl('الكود لازم يكون ٤ لـ٨ أرقام أو حروف إنجليزي.'); return; }
       if(a!==b){ msgEl('الكودين مش زي بعض.'); return; }
-      sha(a).then(function(h){ s(CODE,h); d(FAILS); d(UNTIL); showUnlock({text:'تم حفظ الكود. اكتبه دلوقتي لفتح اللوحة.',ok:true}); });
+      sha(a).then(function(h){
+        return postDash(h).then(function(r){
+          if(r&&r.ok===false&&r.exists){ msgEl('فيه كود محفوظ بالفعل على السيرفر. اكتبه في شاشة الفتح.'); setTimeout(function(){ showUnlock({text:'اكتب الكود القديم بتاعك.',ok:true}); },900); return; }
+          s(CODE,h); d(FAILS); d(UNTIL); showUnlock({text:'تم حفظ الكود. اكتبه دلوقتي لفتح اللوحة.',ok:true});
+        });
+      });
     };
     var f=document.getElementById('lkA'); if(f) f.focus();
   }
@@ -633,12 +649,14 @@ body.sheet-open .sheet{transform:translateY(0)}
       var v=inp.value.trim();
       if(!v){ msgEl('اكتب الكود الأول.'); return; }
       sha(v).then(function(h){
-        if(h===g(CODE)){ unlock(); }
-        else{
+        var local=h===g(CODE);
+        if(local){ unlock(); return; }
+        postDash(h).then(function(r){
+          if(r&&r.ok===true){ s(CODE,h); d(FAILS); d(UNTIL); unlock(); return; }
           var f=(parseInt(g(FAILS)||'0',10)||0)+1; s(FAILS,String(f));
           if(f>=MAXF){ s(UNTIL,String(Date.now()+OUT)); showLocked(); }
           else { showUnlock({text:'كود غلط. فاضل '+(MAXF-f)+' محاولات.'}); }
-        }
+        });
       });
     }
     document.getElementById('lkGo').onclick=go;
@@ -654,6 +672,10 @@ body.sheet-open .sheet{transform:translateY(0)}
       ks.forEach(function(k){ localStorage.removeItem(k); });
     }catch(e){}
     d(CODE); d(FAILS); d(UNTIL);
+    try{
+      var b=new URLSearchParams(); b.set('action','dashreset'); b.set('key',KEY);
+      fetch(EP,{method:'POST',body:b}).catch(function(){});
+    }catch(e){}
     showSetup({text:'اتمسح. حدّد كود جديد.',ok:true});
   }
 
@@ -695,7 +717,14 @@ body.sheet-open .sheet{transform:translateY(0)}
   }
   window.aslanLock=function(){ lockNow(false); };
 
-  if(!g(CODE)) showSetup({text:'',ok:true});
+  if(g(CODE)){ if(lockLeft()>0) showLocked(); else showUnlock({text:'',ok:true}); }
+  else{
+    root.innerHTML='<div class="lockcard"><p class="sub">بنجهّز اللوحة…</p></div>'; root.hidden=false;
+    dashInfo().then(function(d){
+      if(d&&d.dashSet) showUnlock({text:'اكتب الكود اللي اخترته قبل كده (بيشتغل من أي متصفح).',ok:true});
+      else showSetup({text:'',ok:true});
+    });
+  }
   else if(lockLeft()>0) showLocked();
   else showUnlock({text:'',ok:true});
 })();
