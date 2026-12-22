@@ -233,7 +233,24 @@ body.sheet-open .sheet{transform:translateY(0)}
     </div>
   </div>
 
-  <div class="suggest"><p>في حاجة مش شغالة؟ ابعتلنا.</p><button class="btn btn-install" type="button" onclick="aslanReport()">ابلغ عن مشكلة</button></div><script>function aslanReport(){var t=prompt("اكتب المشكلة اللي قابلتك:");if(!t)return;var b=new URLSearchParams();b.set("app","report-wird");b.set("rating","5");b.set("name","");b.set("comment",t);fetch('https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec',{method:"POST",body:b}).then(function(r){return r.json()}).then(function(d){alert(d&&d.ok?"وصلتنا، شكرًا!":"مقدرناش نبعت، جرّب تاني.");}).catch(function(){alert("مفيش نت، جرّب تاني.");});}</script>
+  <div class="suggest"><p>في حاجة مش شغالة؟ ابعتلنا.</p><button class="btn btn-install" type="button" onclick="aslanReport()">ابلغ عن مشكلة</button></div>
+<script>function aslanReport(){var t=prompt("اكتب المشكلة اللي قابلتك:");if(!t)return;var b=new URLSearchParams();b.set("type","problem");b.set("app","wird");b.set("comment",t);fetch('https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec',{method:"POST",body:b}).then(function(r){return r.json()}).then(function(d){alert(d&&d.ok?"وصلتنا، شكرًا!":"مقدرناش نبعت، جرّب تاني.");}).catch(function(){alert("مفيش نت، جرّب تاني.");});}</script>
+<div id="notesWrap" hidden><div class="section-head" style="margin-top:18px"><h2>ملاحظات الزوار</h2><span class="rule"></span></div><div class="reviews" id="notesList"></div></div>
+<script>(function(){
+  var EP='https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec', NAME='وِرد';
+  var w=document.getElementById('notesWrap'), l=document.getElementById('notesList');
+  if(!w||!l) return;
+  function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function fmt(d){ try{ var t=new Date(d); if(isNaN(t.getTime())) return ''; return t.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return ''; } }
+  fetch(EP,{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+    var ns=((d&&d.notes)||[]).filter(function(m){ return m.t==='problem' && m.p===NAME; }).slice(0,6);
+    if(!ns.length) return;
+    l.innerHTML=ns.map(function(m){
+      return '<div class="rv"><div class="rvt"><span class="rvs" style="font-size:12px">ملاحظة</span><span class="rvd">'+fmt(m.d)+'</span></div><p>'+esc(m.x)+'</p></div>';
+    }).join('');
+    w.hidden=false;
+  }).catch(function(){});
+})();</script>
 
   <div class="foot">
     <a class="btn-more" href="./">← رجوع لكل البرامج</a><br>

@@ -34,6 +34,19 @@
 .lockcard .msg.ok{color:var(--gold-dark)}
 .lockcard .reset{margin:14px 0 0;text-align:center;font-size:12px}
 .lockcard .reset a{color:var(--muted);text-decoration:underline;cursor:pointer}
+
+.msgs{margin-top:10px;display:grid;gap:10px}
+.mempty{font-size:12.5px;color:var(--muted);text-align:center;padding:10px 0;margin:0}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.msg .mtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.msg .mtop b{font-size:13.5px;color:var(--navy)}
+.msg .md{font-size:11px;color:var(--muted);margin-inline-start:auto}
+.msg .mx{margin:0;font-size:13px;color:var(--ink);line-height:1.9;white-space:pre-wrap;word-break:break-word}
+.msg .mmeta{margin-top:6px;display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);word-break:break-all}
+.msg .mdone{margin-top:10px;padding:8px 14px;font-size:12.5px;width:auto}
+.badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line)}
+.badge.idea{background:#FFF6DF;color:var(--gold-dark);border-color:#F1DFB4}
+.badge.prob{background:#FDEDED;color:#A33B3B;border-color:#F3D2D2}
 </style><style>
 @font-face{font-family:'Cairo';src:url('cairo-arabic.woff2') format('woff2');font-weight:200 1000;font-display:swap}
 :root{
@@ -210,9 +223,9 @@ body.sheet-open .sheet{transform:translateY(0)}
   <div class="big"><div class="n" data-k="opens-store">—</div><div class="l">فتح للأستور</div></div>
   <div class="dash"><div class="item" data-slug="wird"><h4>وِرد</h4><div class="row2"><span>فتحات البرنامج</span><b data-k="opens-wird">—</b></div><div class="row2"><span>عدد التقييمات</span><b data-rate-count="wird">—</b></div><div class="row2"><span>متوسط النجوم</span><b data-rate-avg="wird">—</b></div></div><div class="item" data-slug="derasaty"><h4>دراستي</h4><div class="row2"><span>فتحات البرنامج</span><b data-k="opens-derasaty">—</b></div><div class="row2"><span>عدد التقييمات</span><b data-rate-count="derasaty">—</b></div><div class="row2"><span>متوسط النجوم</span><b data-rate-avg="derasaty">—</b></div></div><div class="item" data-slug="modaty"><h4>موداتي</h4><div class="row2"><span>فتحات البرنامج</span><b data-k="opens-modaty">—</b></div><div class="row2"><span>عدد التقييمات</span><b data-rate-count="modaty">—</b></div><div class="row2"><span>متوسط النجوم</span><b data-rate-avg="modaty">—</b></div></div><div class="item" data-slug="targemo"><h4>ترجمو</h4><div class="row2"><span>فتحات البرنامج</span><b data-k="opens-targemo">—</b></div><div class="row2"><span>عدد التقييمات</span><b data-rate-count="targemo">—</b></div><div class="row2"><span>متوسط النجوم</span><b data-rate-avg="targemo">—</b></div></div><div class="item" data-slug="melfy"><h4>ملفي</h4><div class="row2"><span>فتحات البرنامج</span><b data-k="opens-melfy">—</b></div><div class="row2"><span>عدد التقييمات</span><b data-rate-count="melfy">—</b></div><div class="row2"><span>متوسط النجوم</span><b data-rate-avg="melfy">—</b></div></div></div>
   <div class="section-head" style="margin-top:22px"><h2>الرسائل والتقييمات</h2><span class="rule"></span></div>
-  <div class="prose" style="padding:14px">
-    <p>كل تقييم واقتراح ومشكلة بتوصل على إيميل <b>aslamahmedgamal123@gmail.com</b>، ومحفوظة كمان في لوحة الفورمز.</p>
-    <p><a class="btn btn-install" href="https://formspree.io/forms/mpprykre/submissions" target="_blank" rel="noopener">افتح الرسائل كلها</a></p>
+  <div class="msgs">
+    <p class="mempty" id="msgsEmpty">جارٍ التحميل…</p>
+    <div id="msgsList"></div>
   </div>
   
 <style>
@@ -463,6 +476,54 @@ body.sheet-open .sheet{transform:translateY(0)}
       setAll('[data-rate-avg="'+slug+'"]', a.count? (Number(a.avg).toFixed(1)+' ★') : '—');
     });
   }).catch(function(){});
+})();
+</script>
+
+<script>
+(function(){
+  var EP='https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec', KEY='1f19785a8cbf4aab139c9a52';
+  var list=document.getElementById('msgsList'), empty=document.getElementById('msgsEmpty');
+  if(!list||!empty) return;
+  function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function fmt(d){ try{ var t=new Date(d); if(isNaN(t.getTime())) return ''; return t.toLocaleString('ar-EG',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
+  function render(ms){
+    if(!ms||!ms.length){ list.innerHTML=''; empty.hidden=false; empty.textContent='لسه مفيش رسائل ولا اقتراحات.'; return; }
+    empty.hidden=true;
+    list.innerHTML=ms.map(function(m){
+      var tag=(m.t==='idea')?'<span class="badge idea">اقتراح</span>':'<span class="badge prob">مشكلة</span>';
+      return '<div class="msg" data-row="'+m.row+'">'
+        + '<div class="mtop">'+tag+'<b>'+esc(m.p)+'</b><span class="md">'+fmt(m.d)+'</span></div>'
+        + '<p class="mx">'+esc(m.x)+'</p>'
+        + '<div class="mmeta">'
+        + (m.n?'<span>الاسم: '+esc(m.n)+'</span>':'')
+        + (m.e?'<span>الإيميل: '+esc(m.e)+'</span>':'')
+        + '</div>'
+        + '<button class="btn btn-open mdone" type="button" data-row="'+m.row+'">تم</button>'
+        + '</div>';
+    }).join('');
+  }
+  function load(){
+    fetch(EP+'?key='+encodeURIComponent(KEY),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+      var ms=((d&&d.msgs)||[]).filter(function(m){ return m.s!=='done'; });
+      render(ms);
+    }).catch(function(){ empty.hidden=false; empty.textContent='مفيش نت دلوقتي، جرّب تحديث الصفحة.'; });
+  }
+  list.addEventListener('click',function(e){
+    var b=e.target;
+    while(b&&b!==list&&!(b.className&&String(b.className).indexOf('mdone')>=0)) b=b.parentNode;
+    if(!b||b===list) return;
+    var row=b.getAttribute('data-row');
+    b.disabled=true; b.textContent='…';
+    var body=new URLSearchParams();
+    body.set('action','done'); body.set('row',row); body.set('key',KEY);
+    fetch(EP,{method:'POST',body:body}).then(function(r){ return r.json(); }).then(function(d){
+      if(d&&d.ok){
+        var c=b.parentNode; if(c&&c.parentNode) c.parentNode.removeChild(c);
+        if(!list.children.length){ empty.hidden=false; empty.textContent='لسه مفيش رسائل ولا اقتراحات.'; }
+      } else { b.disabled=false; b.textContent='تم'; }
+    }).catch(function(){ b.disabled=false; b.textContent='تم'; });
+  });
+  load();
 })();
 </script>
 </template>
