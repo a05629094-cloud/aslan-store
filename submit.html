@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1B2B">
+<link rel="icon" href="/aslan-store/favicon.ico" sizes="any">
+<link rel="manifest" href="/aslan-store/manifest.webmanifest?v=2">
+<title>ضيف برنامجك — Aslan Store</title>
+<meta name="description" content="قدّم برنامجك للأستور، وهيراجعه علي أحمد وينشره.">
+<style>
+:root{--navy:#0B1B2B;--ink:#1B2430;--muted:#6B7686;--line:#E6E0D3;--soft:#F4EFE3;--card:#FFFDF7;--gold:#C9A227;--gold-dark:#A98416;--bg:#FAF7EF}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+a{color:inherit}
+.wrap{max-width:620px;margin:0 auto;padding:18px 16px 48px}
+.back{display:inline-block;font-size:12.5px;color:var(--muted);text-decoration:none;margin-bottom:14px}
+.hero{background:var(--navy);color:#fff;border-radius:22px;padding:22px 18px;text-align:center}
+.hero h1{margin:0 0 6px;font-size:22px}
+.hero p{margin:0;font-size:13px;color:#C9D3DF}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin:12px 0 5px}
+input,textarea{width:100%;font-family:inherit;font-size:14px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}
+textarea{min-height:92px;resize:vertical}
+.btn{display:block;width:100%;margin-top:16px;border:0;border-radius:14px;padding:14px;font-family:inherit;font-size:15px;font-weight:700;background:var(--navy);color:#fff;cursor:pointer}
+.btn[disabled]{opacity:.6}
+.note{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.9}
+.note.ok{color:var(--gold-dark);font-weight:700}
+.note.err{color:#A33B3B;font-weight:700}
+.icon{width:88px;height:88px;border-radius:22px;object-fit:cover;background:var(--soft);border:1px solid var(--line)}
+.open{display:block;text-align:center;background:var(--gold);color:#241B00;text-decoration:none;font-weight:700;border-radius:14px;padding:13px;margin-top:14px}
+.foot{text-align:center;font-size:12px;color:var(--muted);margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">← الأستور</a>
+
+<div class="hero"><h1>ضيف برنامجك</h1><p>أي طالب عنده برنامج ويب يقدر يقدّمه. علي بيراجع كل طلب وينشر اللي يستحق.</p></div>
+<div class="card">
+  <label>اسمك</label><input id="fName" maxlength="80" placeholder="مثال: محمد أحمد">
+  <label>اسم البرنامج بالعربي *</label><input id="fAr" maxlength="80" placeholder="مثال: حاسبة الدرجات">
+  <label>اسم البرنامج بالإنجليزي *</label><input id="fEn" maxlength="80" placeholder="مثال: Grade Calc">
+  <label>وصف قصير *</label><textarea id="fDesc" maxlength="400" placeholder="البرنامج بيعمل إيه في سطرين"></textarea>
+  <label>لينك البرنامج *</label><input id="fUrl" maxlength="300" placeholder="https://..." inputmode="url">
+  <label>لينك الأيقونة (اختياري)</label><input id="fIcon" maxlength="300" placeholder="https://.../icon.png" inputmode="url">
+  <label>إيميلك للتواصل (اختياري)</label><input id="fMail" maxlength="120" placeholder="name@example.com" inputmode="email">
+  <button class="btn" id="fBtn" type="button" onclick="sendApp()">ابعت الطلب</button>
+  <p class="note" id="fNote">اللينك لازم يبدأ بـ https ويكون شغال. مفيش نشر تلقائي — كل طلب بيراجعه علي الأول.</p>
+</div>
+<script>
+var EP='https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec';
+function msg(t,cls){var n=document.getElementById('fNote');n.className='note'+(cls?(' '+cls):'');n.textContent=t;}
+function sendApp(){
+  var g=function(id){return document.getElementById(id).value.trim();};
+  var b=new URLSearchParams();
+  b.set('type','app');b.set('name',g('fName'));b.set('name_ar',g('fAr'));b.set('name_en',g('fEn'));
+  b.set('desc',g('fDesc'));b.set('url',g('fUrl'));b.set('icon',g('fIcon'));b.set('email',g('fMail'));
+  if(!g('fAr')||!g('fEn')||!g('fDesc')||!g('fUrl')){msg('كمّل الحقول اللي عليها * الأول.','err');return;}
+  if(g('fUrl').indexOf('https://')!==0){msg('اللينك لازم يبدأ بـ https.','err');return;}
+  var btn=document.getElementById('fBtn');btn.disabled=true;btn.textContent='جاري الإرسال…';
+  fetch(EP,{method:'POST',body:b}).then(function(r){return r.json();}).then(function(d){
+    btn.disabled=false;btn.textContent='ابعت الطلب';
+    if(d&&d.ok){msg('وصلنا طلبك. علي هيراجعه وينشره، وهتشوفه في قسم برامج الطلبة.','ok');
+      ['fName','fAr','fEn','fDesc','fUrl','fIcon','fMail'].forEach(function(id){document.getElementById(id).value='';});return;}
+    var e=(d&&d.error)||'';
+    if(e==='https')msg('اللينك لازم يبدأ بـ https.','err');
+    else if(e==='short')msg('اللينكات المختصرة مش مقبولة، ابعت لينك البرنامج الأصلي.','err');
+    else if(e==='dead')msg('اللينك مش بيفتح. اتأكد منه وجرّب تاني.','err');
+    else if(e==='icon_dead')msg('لينك الأيقونة مش بيفتح. شيله أو صحّحه.','err');
+    else if(e==='icon_https')msg('لينك الأيقونة لازم يبدأ بـ https.','err');
+    else if(e==='missing')msg('كمّل الحقول اللي عليها *.','err');
+    else msg('مقدرناش نسجل الطلب، جرّب تاني.','err');
+  }).catch(function(){btn.disabled=false;btn.textContent='ابعت الطلب';msg('مفيش نت دلوقتي، جرّب تاني.','err');});
+}
+</script>
+<div class="foot">Aslan Store · صانع التطبيقات: علي أحمد</div>
+</div>
+</body>
+</html>
