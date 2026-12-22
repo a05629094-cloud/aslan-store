@@ -197,7 +197,7 @@ body.sheet-open .sheet{transform:translateY(0)}
   </header>
 
   <div class="section-head" style="margin-top:18px"><h2>صور من البرنامج</h2><span class="rule"></span></div>
-  <div class="shots"></div><!--VIDEO-->
+  <div class="shots"></div><div class="section-head" style="margin-top:18px"><h2>فيديو الشرح</h2><span class="rule"></span></div><div class="prose" style="padding:10px"><video controls playsinline preload="metadata" poster="matbakhy-poster.png" style="width:100%;max-height:560px;border-radius:12px;display:block;background:#000"><source src="matbakhy-video.mp4" type="video/mp4">المتصفح ده مش بيدعم الفيديو.</video><p style="margin:8px 2px 0;font-size:12px">٤٢ ثانية: تقول عندك إيه في البيت… وتطلع الأكلة.</p></div>
 
   
 
@@ -218,20 +218,20 @@ body.sheet-open .sheet{transform:translateY(0)}
     <p class="ios">على الآيفون: من سفاري دوس زرار المشاركة ← «إضافة إلى الشاشة الرئيسية».</p>
   </div>
 
-  <div class="section-head" style="margin-top:18px"><h2>إزاي تستخدمه</h2><span class="rule"></span></div>
-  <div class="steps"><ol></ol></div>
-
+  
   <div class="section-head" style="margin-top:18px"><h2>قيّم مطبخي</h2><span class="rule"></span></div><div class="review" id="reviewBox"><div class="avg" id="avgWrap" hidden><b id="avgNum">0</b><span class="stars" id="avgStars"></span><span id="avgCount"></span></div><form id="reviewForm" autocomplete="off"><div class="row"><label class="star" aria-label="1 نجوم">★</label><label class="star" aria-label="2 نجوم">★</label><label class="star" aria-label="3 نجوم">★</label><label class="star" aria-label="4 نجوم">★</label><label class="star" aria-label="5 نجوم">★</label></div><input type="text" name="name" maxlength="60" placeholder="اسمك (اختياري)"><textarea name="comment" maxlength="600" placeholder="اكتب رأيك أو اقتراحك (اختياري)"></textarea><button class="btn btn-open" type="submit">إرسال التقييم</button><p class="note" id="reviewNote">التقييم بيظهر على طول تحت من غير اسمك.</p></form><div class="reviews" id="reviewList"></div></div>
 
   <div class="section-head" style="margin-top:18px"><h2>QR البرنامج</h2><span class="rule"></span></div>
   <div class="qrbox">
-    <img src="qr-matbakhy.png" alt="QR كود لبرنامج مطبخي">
+    <img src="qr-matbakhy-v2.png" alt="QR كود لبرنامج مطبخي">
     <div>
       <h4>امسح الكود وافتح مطبخي</h4>
       <p>نزّل الصورة واطبعها أو ابعتها لحد.</p>
-      <a class="btn btn-install" href="qr-matbakhy.png" download="aslan-matbakhy-qr.png">تنزيل صورة الـQR</a>
+      <a class="btn btn-install" href="qr-matbakhy-v2.png" download="aslan-matbakhy-qr.png">تنزيل صورة الـQR</a>
     </div>
   </div>
+
+  <div class="suggest" style="border-style:solid"><p>عايز تطبع ستيكرات؟ ورقة A4 فيها ١٢ ستيكر جاهزة للقص.</p><a class="btn btn-install" href="matbakhy-stickers.png" download="matbakhy-stickers-A4.png">تحميل الورقة</a></div>
 
   <div class="suggest"><p>في حاجة مش شغالة؟ ابعتلنا.</p><button class="btn btn-install" type="button" onclick="aslanReport()">ابلغ عن مشكلة</button></div><script>function aslanReport(){var t=prompt("اكتب المشكلة اللي قابلتك:");if(!t)return;var b=new URLSearchParams();b.set("app","report-matbakhy");b.set("rating","5");b.set("name","");b.set("comment",t);fetch('https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec',{method:"POST",body:b}).then(function(r){return r.json()}).then(function(d){alert(d&&d.ok?"وصلتنا، شكرًا!":"مقدرناش نبعت، جرّب تاني.");}).catch(function(){alert("مفيش نت، جرّب تاني.");});}</script>
 
