@@ -36,7 +36,7 @@ textarea{min-height:92px;resize:vertical}
 <div class="wrap">
 <a class="back" href="./">← الأستور</a>
 
-<div class="hero"><h1>ضيف برنامجك</h1><p>أي طالب عنده برنامج ويب يقدر يقدّمه. علي بيراجع كل طلب وينشر اللي يستحق.</p></div>
+<div class="hero"><h1>ضيف برنامجك</h1><p>أي حد عنده برنامج ويب يقدر يقدّمه. علي بيراجع كل طلب وينشر اللي يستحق.</p></div>
 <div class="card">
   <label>اسمك</label><input id="fName" maxlength="80" placeholder="مثال: محمد أحمد">
   <label>اسم البرنامج بالعربي *</label><input id="fAr" maxlength="80" placeholder="مثال: حاسبة الدرجات">
@@ -61,7 +61,7 @@ function sendApp(){
   var btn=document.getElementById('fBtn');btn.disabled=true;btn.textContent='جاري الإرسال…';
   fetch(EP,{method:'POST',body:b}).then(function(r){return r.json();}).then(function(d){
     btn.disabled=false;btn.textContent='ابعت الطلب';
-    if(d&&d.ok){msg('وصلنا طلبك. علي هيراجعه وينشره، وهتشوفه في قسم برامج الطلبة.','ok');
+    if(d&&d.ok){msg('وصلنا طلبك. علي هيراجعه وينشره، وهتشوفه في قسم برامج المشاركين.','ok');
       ['fName','fAr','fEn','fDesc','fUrl','fIcon','fMail'].forEach(function(id){document.getElementById(id).value='';});return;}
     var e=(d&&d.error)||'';
     if(e==='https')msg('اللينك لازم يبدأ بـ https.','err');
