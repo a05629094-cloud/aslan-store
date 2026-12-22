@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0B1B2B">
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="manifest" href="./manifest.webmanifest?v=2">
-<title>برنامج طالب — Aslan Store</title>
-<meta name="description" content="برنامج من برامج الطلبة في أصلان ستور.">
+<title>برنامج مشارك — Aslan Store</title>
+<meta name="description" content="برنامج من برامج المشاركين في أصلان ستور.">
 <style>
 :root{--navy:#0B1B2B;--ink:#1B2430;--muted:#6B7686;--line:#E6E0D3;--soft:#F4EFE3;--card:#FFFDF7;--gold:#C9A227;--gold-dark:#A98416;--bg:#FAF7EF}
 *{box-sizing:border-box}
@@ -47,7 +47,7 @@ fetch(EP,{cache:'no-store'}).then(function(r){return r.json();}).then(function(d
   var list=(d&&d.students)||[];
   var a=null;
   for(var i=0;i<list.length;i++){ if(list[i].id===id){a=list[i];break;} }
-  if(!a){box.innerHTML='<div class="card"><h1 style="margin:0 0 8px;font-size:19px">البرنامج مش موجود</h1><p class="note">يمكن الطلب لسه تحت المراجعة أو اتشال. ارجع للأستور وشوف برامج الطلبة المنشورة.</p><a class="open" href="./">رجوع للأستور</a></div>';return;}
+  if(!a){box.innerHTML='<div class="card"><h1 style="margin:0 0 8px;font-size:19px">البرنامج مش موجود</h1><p class="note">يمكن الطلب لسه تحت المراجعة أو اتشال. ارجع للأستور وشوف برامج المشاركين المنشورة.</p><a class="open" href="./">رجوع للأستور</a></div>';return;}
   var icon=a.i?('<img class="icon" src="'+esc(a.i)+'" alt="">'):'';
   box.innerHTML='<div class="hero">'+icon+'<h1 style="margin-top:12px">'+esc(a.ar)+'</h1><p>'+esc(a.en)+'</p></div>'
    +'<div class="card"><p style="margin:0;font-size:14px;line-height:1.9">'+esc(a.x)+'</p>'
