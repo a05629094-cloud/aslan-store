@@ -678,7 +678,7 @@ html[data-theme="dark"] .addapp input[type=text],html[data-theme="dark"] .addapp
   /* بوابة التهيئة: مفيش تصفير من الصفحة. لو الكود اتشال من السيرفر، لازم رمز التهيئة
      اللي مع علي بس (متسجّل في الـvault) — الصفحة فيها بصمته بس. */
   var INIT_SALT='172b37b57c2e3956', INIT_HASH='8400f95a66f37a42e73f637911f905ea8a62de78c4e97c95d9109e17fd497a30';
-  var CODE_HASH='8c895cb2d3387d73f1ba38ddb8290d8cf2afd19523be5bcd4a52e5de8638a8cc';
+  var CODE_HASH='7d9a3e223509c902c201cb7df6a5ece485735afb47a17a3e6a0779a6c7573d6a';
   function lockFor(f){ return f>=20?3600000:(f>=10?600000:(f>=5?60000:0)); }
   var root=document.getElementById('lockRoot'), app=document.getElementById('app'), tpl=document.getElementById('dashTpl');
   if(!root||!app||!tpl) return;
@@ -775,8 +775,6 @@ html[data-theme="dark"] .addapp input[type=text],html[data-theme="dark"] .addapp
       if(!v){ msgEl('اكتب الكود الأول.'); return; }
       sha(v).then(function(h){
         if(h===CODE_HASH){ s(CODE,h); d(FAILS); d(UNTIL); postDash(h); unlock(); return; }
-        var local=h===g(CODE);
-        if(local){ postDash(h); unlock(); return; }
         postDash(h).then(function(r){
           if(r&&r.ok===true){ s(CODE,h); d(FAILS); d(UNTIL); unlock(); return; }
           var f=(parseInt(g(FAILS)||'0',10)||0)+1; s(FAILS,String(f));
