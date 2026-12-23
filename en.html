@@ -196,6 +196,22 @@ body.sheet-open .sheet{transform:translateY(0)}
 .en-foot{text-align:center;margin-top:18px;font-size:12.5px;color:var(--muted)}
 .en-foot a{color:var(--gold-dark);font-weight:700}
 </style>
+<style>
+/* ===== لمسة أخيرة: إيقاع ومسافات وتفاعلات (ديسمبر 2026) ===== */
+body{line-height:1.8}
+h1,h2,h3{letter-spacing:0;text-wrap:balance}
+.card{transition:transform .18s cubic-bezier(.22,.7,.3,1),box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -22px rgba(11,27,43,.5)}
+.search input{min-height:46px}
+.search input:focus{box-shadow:0 0 0 3px rgba(201,169,106,.18)}
+.btn{min-height:44px;transition:transform .1s ease,background .18s ease}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.section-head{margin:26px 4px 12px}
+.new-row{transition:transform .16s ease,border-color .16s ease}
+.new-row:hover{border-color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.card,.btn{transition:none}}
+</style>
 </head>
 <body>
 <div class="wrap">

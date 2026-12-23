@@ -179,6 +179,22 @@ body.sheet-open .sheet{transform:translateY(0)}
 .rv p{margin:0;font-size:13px;color:var(--ink);line-height:1.8;white-space:pre-wrap;word-break:break-word}
 .empty-rv{margin:0;font-size:12.5px;color:var(--muted);text-align:center;padding:8px 0}
 </style>
+<style>
+/* ===== لمسة أخيرة: إيقاع ومسافات وتفاعلات (ديسمبر 2026) ===== */
+body{line-height:1.8}
+h1,h2,h3{letter-spacing:0;text-wrap:balance}
+.card{transition:transform .18s cubic-bezier(.22,.7,.3,1),box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -22px rgba(11,27,43,.5)}
+.search input{min-height:46px}
+.search input:focus{box-shadow:0 0 0 3px rgba(201,169,106,.18)}
+.btn{min-height:44px;transition:transform .1s ease,background .18s ease}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.section-head{margin:26px 4px 12px}
+.new-row{transition:transform .16s ease,border-color .16s ease}
+.new-row:hover{border-color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.card,.btn{transition:none}}
+</style>
 </head>
 <body data-visit="opens-store">
 <div class="wrap">
