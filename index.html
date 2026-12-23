@@ -194,6 +194,29 @@ h1,h2,h3{letter-spacing:0;text-wrap:balance}
 .section-head{margin:26px 4px 12px}
 .new-row{transition:transform .16s ease,border-color .16s ease}
 .new-row:hover{border-color:var(--gold)}
+.card{position:relative;border-bottom-width:3px;transition:transform .24s cubic-bezier(.2,.9,.25,1)}
+.card::after{content:attr(data-name);position:absolute;inset-inline-start:-6px;bottom:12px;max-width:96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;font-weight:700;color:var(--gold-dark);background:var(--chip);border:1px solid var(--chip-line);border-radius:6px;padding:1px 6px;pointer-events:none}
+.card .lid{position:absolute;inset-inline:6px;top:-7px;height:9px;border-radius:7px 7px 0 0;background:var(--chip);border:1px solid var(--chip-line);border-bottom:0;transform-origin:top center;transform:rotateX(0deg);transition:transform .26s ease;pointer-events:none;z-index:2}
+.card .app-icon{transition:transform .24s cubic-bezier(.2,.9,.25,1)}
+.card.opening{transform:translateY(-10px) scale(1.015);z-index:5}
+.card.opening .lid{transform:rotateX(-108deg)}
+.card.opening .app-icon{transform:translateY(-15px) scale(1.07)}
+@media (prefers-reduced-motion:reduce){.card,.card .lid,.card .app-icon{transition:none}}
+.shop{position:relative;border-radius:20px;padding:16px 10px 14px;border:1px solid var(--line);background:linear-gradient(180deg,var(--soft) 0%,var(--soft) 78%,var(--line) 78%,var(--line) 100%)}
+.shop .list{gap:14px}
+.counter{display:flex;align-items:center;gap:8px;margin:12px 2px 0}
+.bell{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.bell:active{transform:scale(.96)}
+.bell.ringing svg{animation:bellRing .9s ease 2;transform-origin:50% 12%}
+@keyframes bellRing{0%,100%{transform:rotate(0)}20%{transform:rotate(13deg)}40%{transform:rotate(-11deg)}60%{transform:rotate(7deg)}80%{transform:rotate(-4deg)}}
+.bellnote{font-size:12px;font-weight:700;color:var(--gold-dark)}
+.door{position:fixed;inset:0;z-index:60;pointer-events:none}
+.door span{position:absolute;top:0;bottom:0;width:51%;background:var(--card);border-inline:1px solid var(--line)}
+.door .dp-r{left:0;transform:translateX(0);animation:doorOpenL .58s cubic-bezier(.4,0,.2,1) forwards}
+.door .dp-l{right:0;transform:translateX(0);animation:doorOpenR .58s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes doorOpenL{to{transform:translateX(-100%)}}
+@keyframes doorOpenR{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.bell.ringing svg{animation:none}.door{display:none}}
 .shopfront{display:block;max-width:250px;margin:2px auto 14px;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .18s ease}
 .shopfront:active{transform:scale(.985)}
 .shopfront svg{display:block;width:100%;height:auto;overflow:visible}
@@ -220,6 +243,7 @@ h1,h2,h3{letter-spacing:0;text-wrap:balance}
   <div style="margin:0 4px 10px"><a class="btn btn-install" href="top">🏆 الأكتر تحميلًا</a></div>
   <a class="shopfront" href="#list" aria-label="واجهة الأستور — بتوضّح البرامج اللي فيه"><svg viewBox="0 0 260 160" role="img" aria-hidden="true" focusable="false"><rect x="18" y="44" width="224" height="102" rx="12" fill="var(--card)" stroke="var(--line)"/><g><rect x="14" y="26" width="28" height="20" rx="3" fill="var(--gold)"/><rect x="42" y="26" width="28" height="20" rx="3" fill="var(--soft)"/><rect x="70" y="26" width="28" height="20" rx="3" fill="var(--gold)"/><rect x="98" y="26" width="28" height="20" rx="3" fill="var(--soft)"/><rect x="126" y="26" width="28" height="20" rx="3" fill="var(--gold)"/><rect x="154" y="26" width="28" height="20" rx="3" fill="var(--soft)"/><rect x="182" y="26" width="28" height="20" rx="3" fill="var(--gold)"/><rect x="210" y="26" width="28" height="20" rx="3" fill="var(--soft)"/></g><rect x="14" y="44" width="224" height="3" rx="1.5" fill="var(--gold-dark)" opacity=".55"/><rect x="40" y="72" width="136" height="64" rx="9" fill="var(--soft)" stroke="var(--line)"/><rect class="sf-slot" x="53" y="78" width="22" height="22" rx="6" style="--i:0"/><rect class="sf-slot" x="82" y="78" width="22" height="22" rx="6" style="--i:1"/><rect class="sf-slot" x="111" y="78" width="22" height="22" rx="6" style="--i:2"/><rect class="sf-slot" x="140" y="78" width="22" height="22" rx="6" style="--i:3"/><rect class="sf-slot" x="53" y="107" width="22" height="22" rx="6" style="--i:4"/><rect class="sf-slot" x="82" y="107" width="22" height="22" rx="6" style="--i:5"/><rect class="sf-slot" x="111" y="107" width="22" height="22" rx="6" style="--i:6"/><rect class="sf-slot" x="140" y="107" width="22" height="22" rx="6" style="--i:7"/><rect x="186" y="86" width="44" height="60" rx="7" fill="var(--soft)" stroke="var(--line)"/><circle cx="193" cy="118" r="2.6" fill="var(--gold-dark)"/><rect x="18" y="144" width="224" height="4" rx="2" fill="var(--line)"/></svg></a>
   <div class="section-head"><h2>البرامج</h2><span class="count" id="appCount">٧</span><span class="rule"></span></div>
+  <div class="shop">
   <main class="list" id="list">
     <article class="card" data-search="تمريني تمارين رياضة لياقة جيم عضلات خطة أسابيع تمارين في البيت من غير أدوات">
       <img class="app-icon" src="icon-tamrini.png" alt="أيقونة تمريني" loading="lazy">
@@ -339,7 +363,17 @@ h1,h2,h3{letter-spacing:0;text-wrap:balance}
           <a class="btn-more" href="melfy">التفاصيل ←</a>
         </div>
       </div>
-    </article></main>
+    </article>
+  </main>
+  <div class="counter">
+    <button class="bell" id="bell" type="button" aria-label="طلبات برامج جديدة">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3.2a1 1 0 0 1 1 1v.5a5.5 5.5 0 0 1 4.4 5.4v3.1l1.3 2.2a1 1 0 0 1-.9 1.5H6.2a1 1 0 0 1-.9-1.5l1.3-2.2v-3.1A5.5 5.5 0 0 1 11 4.7v-.5a1 1 0 0 1 1-1z" fill="var(--gold)"/><path d="M9.6 18.4a2.4 2.4 0 0 0 4.8 0" fill="none" stroke="var(--gold-dark)" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <span class="bellnote" id="bellNote" hidden></span>
+  </div>
+  </div>
+  <div class="door" id="door" aria-hidden="true"><span class="dp-r"></span><span class="dp-l"></span></div>
+
   <p class="empty" id="empty">مفيش برنامج بالاسم ده.</p>
 
   <div class="section-head" style="margin-top:22px"><h2>الجديد</h2><span class="rule"></span></div>
@@ -477,6 +511,53 @@ function aslanShare(name,url,ev){
     for(var i=0;i<slots.length;i++){ if(i<cards.length) slots[i].classList.add('on'); }
     var c=document.getElementById('appCount');
     if(c) c.textContent=String(cards.length).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]});
+  })();
+
+  (function(){
+    var door=document.getElementById('door'); if(!door) return;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen=false; try{ seen=sessionStorage.getItem('aslan-door-v1')==='1'; }catch(e){}
+    if(reduce||seen) return;
+    try{ sessionStorage.setItem('aslan-door-v1','1'); }catch(e){}
+    setTimeout(function(){ if(door.parentNode) door.parentNode.removeChild(door); }, 700);
+  })();
+
+  (function(){
+    var bell=document.getElementById('bell'), note=document.getElementById('bellNote');
+    if(!bell) return;
+    bell.addEventListener('click', function(){ location.href='dashboard.html'; });
+    var EP='https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec';
+    fetch(EP+'?key=1f19785a8cbf4aab139c9a52',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+      var subs=(d&&d.subs)||[], n=0;
+      for(var i=0;i<subs.length;i++){ var st=subs[i]&&subs[i].s; if(st!=='منشور'&&st!=='مرفوض') n++; }
+      if(n>0){ bell.classList.add('ringing'); if(note){ note.hidden=false; note.textContent='في '+n+' برنامج مستني النشر'; } }
+    }).catch(function(){});
+  })();
+
+  (function(){
+    var cards=document.querySelectorAll('#list .card');
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i], h=c.querySelector('h3');
+      if(h) c.setAttribute('data-name', h.textContent.trim());
+      var lid=document.createElement('span'); lid.className='lid'; c.appendChild(lid);
+    }
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function openBox(card,url){
+      if(!card||reduce){ location.href=url; return; }
+      if(card.classList.contains('opening')) return;
+      card.classList.add('opening');
+      setTimeout(function(){ location.href=url; }, 520);
+      setTimeout(function(){ card.classList.remove('opening'); }, 1100);
+    }
+    document.addEventListener('click', function(e){
+      var a=e.target&&e.target.closest?e.target.closest('a.btn-open'):null;
+      if(!a) return;
+      var card=a.closest('.card'); if(!card) return;
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button) return;
+      var href=a.getAttribute('href'); if(!href||href.charAt(0)==='#') return;
+      e.preventDefault();
+      openBox(card, href);
+    }, false);
   })();
 
   if('serviceWorker' in navigator){
