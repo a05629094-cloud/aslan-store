@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1B2B">
+<link rel="manifest" href="./manifest.webmanifest?v=2">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="./icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="./icon-96.png">
+<link rel="icon" type="image/png" sizes="144x144" href="./icon-144.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
+<title>تمريني — Aslan Store (أصلان ستور)</title>
+<meta name="description" content="تمريني: تمارين لياقة في البيت من غير أدوات ومن غير نت — خطة 4 أسابيع، جلسة متابعة بالتايمر، وتمارين لكل عضلة، بالعربي.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://aslan-store.pages.dev/tamrini">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aslan Store">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://aslan-store.pages.dev/tamrini.html">
+<meta property="og:title" content="تمريني — Aslan Store (أصلان ستور)">
+<meta property="og:description" content="تمريني: تمارين لياقة في البيت من غير أدوات ومن غير نت — خطة 4 أسابيع وجلسة متابعة بالتايمر.">>
+<meta property="og:image" content="https://aslan-store.pages.dev/og-image-3.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"تمريني","applicationCategory":"Application","operatingSystem":"Web","inLanguage":"ar","url":"https://aslan-store.pages.dev/tamrini.html","description":"تمريني: تمارين لياقة في البيت من غير أدوات ومن غير نت.","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"author":{"@type":"Person","name":"علي أحمد"},"publisher":{"@type":"Organization","name":"Aslan Store","alternateName":"أصلان ستور","url":"https://aslan-store.pages.dev/tamrini.html"},"isPartOf":{"@type":"WebSite","name":"Aslan Store","url":"https://aslan-store.pages.dev/tamrini.html"}}
+</script>
+<style>
+@font-face{font-family:'Cairo';src:url('cairo-arabic.woff2') format('woff2');font-weight:200 1000;font-display:swap}
+:root{
+  --navy:#0B1B2B; --cream:#F7F4EC; --card:#FFFFFF; --gold:#C9A96A; --gold-dark:#8A6F38;
+  --line:#E7DFCC; --muted:#68798A; --ink:#12283D; --chip:#FBF3E2; --chip-line:#EFE2C6;
+  --btn-bg:#0B1B2B; --btn-ink:#FFFFFF; --glow:#FFFDF7; --soft:#FBF8F1; --shadow:rgba(11,27,43,.05);
+  --shadow2:rgba(11,27,43,.35);
+}
+html[data-theme="dark"]{
+  --navy:#EDF3F9; --cream:#0A141E; --card:#12202E; --gold:#D9BA7B; --gold-dark:#E7CD97;
+  --line:#24374A; --muted:#A0B1C1; --ink:#DCE7F1; --chip:#1A2836; --chip-line:#2A3D50;
+  --btn-bg:#D9BA7B; --btn-ink:#0A141E; --glow:#132333; --soft:#16242F; --shadow:rgba(0,0,0,.35);
+  --shadow2:rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo','Segoe UI',Roboto,Tahoma,sans-serif;
+  background:radial-gradient(120% 60% at 50% -10%, var(--glow) 0%, rgba(255,253,247,0) 60%), var(--cream);
+  color:var(--ink); -webkit-text-size-adjust:100%; min-height:100vh;
+  padding-bottom:env(safe-area-inset-bottom);
+  transition:background-color .25s ease,color .25s ease;
+}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px 28px;position:relative}
+/* ---- responsive: tablet / desktop / TV (يبدأ من 640px — الموبايل زي ما هو) ---- */
+:root{--tap:44px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
+@media (min-width:640px){
+  .btn,.btn-more,.card button{min-height:var(--tap)}
+  .wrap{max-width:760px;padding:0 24px 36px}
+  .list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .hero{padding-top:52px}
+  .search input{font-size:15px}
+  .shots figure{flex:0 0 44%}
+}
+@media (min-width:1024px){
+  .wrap{max-width:1100px;padding:0 32px 44px}
+  .list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wordmark{font-size:42px}
+  .section-head h2{font-size:16px}
+  .app-body h3{font-size:18px}
+  .app-body p{font-size:13.5px}
+  .shots figure{flex:0 0 31%}
+  .qrbox img{width:170px;height:170px}
+  .sheet{max-width:680px}
+}
+@media (min-width:1500px){
+  html{font-size:18px}
+  .wrap{max-width:1360px;padding:0 72px 60px}
+  .wordmark{font-size:46px}
+  .app-body h3{font-size:20px}
+  .app-body p{font-size:15px}
+  .card{padding:18px}
+  .app-icon{width:66px;height:66px;border-radius:18px}
+  .btn{font-size:15px;padding:12px 22px}
+  .search input{font-size:16px;padding:14px 46px}
+  .foot{font-size:13px}
+  .sheet{max-width:760px}
+  .addapp{max-width:760px}
+}
+@media (min-width:2000px){
+  html{font-size:20px}
+  .wrap{max-width:1680px;padding:0 96px 72px}
+  .wordmark{font-size:52px}
+}
+
+.theme-btn{position:absolute;inset-inline-end:16px;top:14px;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;line-height:1;
+  display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 3px var(--shadow);-webkit-tap-highlight-color:transparent}
+.theme-btn:active{transform:scale(.95)}
+.hero{text-align:center;padding:46px 4px 18px}
+.wordmark{font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:34px;font-weight:800;letter-spacing:.01em;color:var(--navy);margin:0 0 6px;line-height:1.2}
+.wordmark-ar{display:block;font-family:'Cairo',sans-serif;font-size:17px;font-weight:700;letter-spacing:0;color:var(--gold-dark);margin-top:3px}
+.tagline{margin:0;font-size:13.5px;line-height:1.9;color:var(--muted)}
+.creator{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:12.5px;color:var(--navy);font-weight:600;box-shadow:0 1px 2px var(--shadow)}
+.creator img{width:30px;height:30px;border-radius:50%;display:block}
+.search{position:relative;margin:4px 0 18px}
+.search input{width:100%;font-family:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:12px 42px 12px 40px;box-shadow:0 1px 2px var(--shadow);outline:none;-webkit-appearance:none}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{border-color:var(--gold)}
+.search .mag{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.search .clr{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);font-size:17px;cursor:pointer;padding:6px;display:none}
+.search.has-val .clr{display:block}
+.section-head{display:flex;align-items:center;gap:8px;margin:6px 4px 12px}
+.section-head h2{font-size:14px;font-weight:700;color:var(--navy);margin:0}
+.count{font-size:11.5px;font-weight:700;color:var(--gold-dark);background:var(--chip);border:1px solid var(--chip-line);border-radius:999px;padding:1px 9px}
+.rule{flex:1;height:1px;background:var(--line)}
+.list{display:grid;gap:12px}
+.card{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 1px 2px var(--shadow),0 8px 20px -16px var(--shadow2)}
+.app-icon{width:58px;height:58px;border-radius:16px;flex:0 0 auto;display:block;box-shadow:0 3px 10px rgba(11,27,43,.12)}
+.app-body{flex:1;min-width:0}
+.app-body h3{margin:1px 0 4px;font-size:17px;font-weight:700;color:var(--navy);line-height:1.3}
+.app-body h3 a{color:inherit;text-decoration:none}
+.app-body p{margin:0;font-size:12.8px;line-height:1.65;color:var(--muted)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.pill{font-size:11px;font-weight:600;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px;line-height:1.7}
+.pill.live{color:var(--gold-dark);background:var(--chip);border-color:var(--chip-line)}
+.actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap;align-items:center}
+.btn{font-family:inherit;font-size:13.5px;font-weight:700;line-height:1;border-radius:12px;padding:10px 18px;border:1px solid transparent;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:transform .08s ease,background .15s ease}
+.btn:active{transform:scale(.975)}
+.btn:focus{outline:none}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn-open{background:var(--btn-bg);color:var(--btn-ink)}
+.btn-install{background:var(--card);color:var(--gold-dark);border-color:var(--gold)}
+.btn-install:active{background:var(--soft)}
+.btn-mini{padding:9px 11px;font-size:14px;background:var(--card);color:var(--navy);border-color:var(--line)}
+.btn-more{font-size:12.5px;font-weight:700;color:var(--gold-dark);text-decoration:none;padding:9px 2px}
+.empty{display:none;text-align:center;font-size:13px;color:var(--muted);padding:22px 10px}
+.new{display:grid;gap:8px;margin:0 0 4px}
+.new-row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;text-decoration:none;color:var(--ink)}
+.new-row img{width:32px;height:32px;border-radius:9px}
+.new-row .nm{font-size:13.5px;font-weight:700;color:var(--navy)}
+.new-row .dt{font-size:11.5px;color:var(--muted);margin-inline-start:auto;text-align:left;direction:ltr}
+.qrbox{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 1px 2px var(--shadow)}
+.qrbox img{width:150px;height:150px;border-radius:14px;background:#fff;padding:4px;flex:0 0 auto}
+.qrbox h4{margin:0 0 3px;font-size:14px;color:var(--navy)}
+.qrbox p{margin:0 0 8px;font-size:12px;line-height:1.7;color:var(--muted)}
+.qrbox .btn{padding:8px 14px;font-size:12.5px}
+.foot{margin-top:26px;text-align:center;font-size:12px;color:var(--muted);line-height:1.9}
+.foot .heart{color:var(--gold-dark);font-weight:700}
+.foot .sig{display:inline-flex;align-items:center;gap:6px;margin-top:2px}
+.foot .sig img{width:20px;height:20px;border-radius:50%}
+/* app page */
+.back{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:12.5px;font-weight:700;color:var(--gold-dark);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.app-hero{text-align:center;padding:20px 4px 6px}
+.app-hero img.big{width:88px;height:88px;border-radius:22px;box-shadow:0 6px 18px rgba(11,27,43,.18)}
+.app-hero h1{font-size:26px;margin:12px 0 4px;color:var(--navy)}
+.app-hero .sub{margin:0;font-size:13px;color:var(--muted);line-height:1.8}
+.app-hero .actions{justify-content:center;margin-top:14px}
+.shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -2px;-webkit-overflow-scrolling:touch}
+.shots figure{margin:0;flex:0 0 68%;scroll-snap-align:center}
+.shots img{width:100%;border-radius:16px;border:1px solid var(--line);display:block;background:var(--card);box-shadow:0 6px 18px -12px var(--shadow2)}
+.shots figcaption{font-size:11.5px;color:var(--muted);text-align:center;margin-top:6px}
+.prose{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 1px 2px var(--shadow)}
+.prose p{margin:0 0 10px;font-size:13.5px;line-height:2;color:var(--ink)}
+.prose p:last-child{margin-bottom:0}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.feat li{position:relative;font-size:13.3px;line-height:1.9;color:var(--ink);padding-inline-start:24px}
+.feat li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;color:var(--gold-dark);font-weight:700}
+.steps{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px 14px;box-shadow:0 1px 2px var(--shadow)}
+.steps ol{margin:0;padding-inline-start:20px}
+.steps li{font-size:13px;line-height:1.95;color:var(--ink)}
+.steps b{color:var(--navy)}
+.steps .ios{margin:10px 0 0;font-size:12px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.scrim{position:fixed;inset:0;background:rgba(11,27,43,.45);backdrop-filter:blur(3px);z-index:40;opacity:0;transition:opacity .2s ease}
+.sheet{position:fixed;inset-inline:0;bottom:0;z-index:41;background:var(--card);border-radius:26px 26px 0 0;padding:8px 18px calc(18px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto;transform:translateY(102%);transition:transform .26s cubic-bezier(.22,.9,.24,1);box-shadow:0 -10px 40px var(--shadow2)}
+.sheet::before{content:"";display:block;width:42px;height:4px;border-radius:99px;background:var(--line);margin:6px auto 12px}
+.sheet h3{margin:0 0 2px;font-size:16px;color:var(--navy)}
+.sheet h3 span{color:var(--gold-dark)}
+.sheet .sub{margin:0 0 10px;font-size:12px;color:var(--muted)}
+.sheet ol{margin:0;padding-inline-start:20px}
+.sheet li{font-size:13.5px;line-height:1.95;color:var(--ink)}
+.sheet b{color:var(--navy)}
+.sheet .ios{margin:12px 0 0;font-size:12px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.sheet .btn{width:100%;margin-top:14px;padding:13px}
+.sheet-close{position:absolute;inset-inline-end:14px;top:12px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center}
+body.sheet-open{overflow:hidden}
+body.sheet-open .scrim{opacity:1}
+body.sheet-open .sheet{transform:translateY(0)}
+@media (min-width:560px){.hero{padding-top:60px}.wordmark{font-size:38px}}
+@media (prefers-reduced-motion:reduce){.sheet,.scrim{transition:none}.shots{scroll-behavior:auto}}
+
+.review{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 1px 2px var(--shadow)}
+.review .avg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.review .avg b{font-size:17px;color:var(--navy)}
+.review .stars{display:inline-flex;gap:2px;color:var(--gold);font-size:15px;letter-spacing:1px}
+.review .row{display:flex;gap:6px;flex-direction:row-reverse;justify-content:flex-end;margin:4px 0 10px}
+.review .row label{font-size:26px;line-height:1;color:var(--line);cursor:pointer;transition:color .15s}
+.review .row input{position:absolute;opacity:0;width:1px;height:1px}
+.review .row label.on{color:var(--gold)}
+.review input[type=text],.review input[type=email],.review textarea{width:100%;font-family:inherit;font-size:13.5px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;outline:none}
+.review textarea{min-height:74px;resize:vertical}
+.review .btn{width:100%;margin-top:2px}
+.review .note{font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.7}
+.review .ok{color:var(--gold-dark);font-weight:700}
+.suggest{display:flex;gap:10px;align-items:center;background:var(--card);border:1px dashed var(--gold);border-radius:16px;padding:12px 14px;margin-top:10px}
+.suggest p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.suggest .btn{margin-inline-start:auto;padding:9px 14px;font-size:12.5px;flex:0 0 auto}
+.upd{display:grid;gap:10px}
+.upd .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.upd .item h4{margin:0 0 4px;font-size:14.5px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.upd .item .d{font-size:11.5px;color:var(--muted);font-weight:400}
+.upd .item p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.8}
+.reviews{margin-top:12px;display:grid;gap:8px}
+.rv{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rv .rvt{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.rv .rvs{color:var(--gold);font-size:14px;letter-spacing:1px}
+.rv .rvd{font-size:11px;color:var(--muted)}
+.rv p{margin:0;font-size:13px;color:var(--ink);line-height:1.8;white-space:pre-wrap;word-break:break-word}
+.empty-rv{margin:0;font-size:12.5px;color:var(--muted);text-align:center;padding:8px 0}
+</style>
+<style>
+/* ===== لمسة أخيرة: إيقاع ومسافات وتفاعلات (ديسمبر 2026) ===== */
+body{line-height:1.8}
+h1,h2,h3,h4{letter-spacing:0;text-wrap:balance}
+.wrap{padding:0 16px 34px}
+.app-hero{padding:24px 2px 6px}
+.app-hero img.big{width:104px;height:104px;border-radius:26px;box-shadow:0 16px 36px -18px rgba(11,27,43,.5)}
+.app-hero h1{font-size:30px;line-height:1.35;margin:16px 0 6px}
+.app-hero .sub{font-size:14px;line-height:1.95;max-width:34ch;margin:0 auto}
+.app-hero .meta{gap:8px;margin-top:12px}
+.app-hero .pill{font-size:11.5px;padding:4px 11px}
+.app-hero .actions{gap:10px;margin-top:18px}
+.app-hero .actions .btn{min-height:48px;padding:0 22px;font-size:14.5px}
+.app-hero .actions .btn-open{box-shadow:0 12px 26px -16px rgba(11,27,43,.65)}
+.app-hero .actions .btn-mini{min-width:48px;padding:0 14px}
+.btn{transition:transform .1s ease,background .18s ease,box-shadow .18s ease}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.section-head{margin:26px 4px 12px}
+.section-head h2{font-size:15px;font-weight:800}
+.shots{gap:12px;padding-bottom:12px}
+.shots figure{flex:0 0 74%}
+.shots img{border-radius:18px;box-shadow:0 14px 30px -20px rgba(11,27,43,.55)}
+.shots figcaption{margin-top:8px;font-size:12px}
+.prose,.steps,.review,.qrbox,.suggest{border-radius:20px}
+.prose p{font-size:14px;line-height:2.05}
+.feat li{line-height:2;font-size:13.8px}
+.steps li{line-height:2.05}
+.review .btn,.qrbox .btn{min-height:44px}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body data-visit="opens-tamrini" data-app="tamrini">
+<div class="wrap">
+  <button class="theme-btn" id="themeBtn" onclick="aslanTheme.toggle()" aria-label="تبديل الوضع الليلي">☾</button>
+  <a class="back" href="./">← Aslan Store · أصلان ستور</a>
+  <header class="app-hero">
+    <img class="big" src="icon-tamrini.png" alt="أيقونة تمريني">
+    <h1>تمريني</h1>
+    <p class="sub">خطة 4 أسابيع وتمارين لكل عضلة، بالعربي وبدون إنترنت</p>
+    <div class="meta" style="justify-content:center">
+      <span class="pill live" data-count="opens-tamrini" hidden></span>
+      <span class="pill">آخر تحديث: 24 ديسمبر 2026</span>
+    </div>
+    <div class="actions">
+      <a class="btn btn-open" href="https://tamrini.pages.dev/">افتح البرنامج</a>
+      <button class="btn btn-install" data-app="تمريني" data-url="https://tamrini.pages.dev/">ثبّت</button>
+      <button class="btn btn-mini" aria-label="مشاركة على واتساب" onclick="aslanShare('تمريني','https://tamrini.pages.dev/',event)">↗</button>
+    </div>
+  </header>
+
+  <div class="section-head" style="margin-top:18px"><h2>صور من البرنامج</h2><span class="rule"></span></div>
+  <div class="shots"><figure><img src="shot-tamrini-1.png" alt="صورة من تمريني: الشاشة الرئيسية" loading="lazy"><figcaption>الرئيسية وخطة اليوم</figcaption></figure><figure><img src="shot-tamrini-2.png" alt="صورة من تمريني: شاشة الجلسة" loading="lazy"><figcaption>جلسة متابعة بالتايمر</figcaption></figure></div>
+
+  <div class="section-head" style="margin-top:18px"><h2>فيديو الشرح</h2><span class="rule"></span></div><div class="prose" style="padding:10px"><video controls playsinline preload="metadata" poster="tamrini-poster.png" style="width:100%;border-radius:12px;display:block;background:#000"><source src="tamrini-explainer.mp4" type="video/mp4">المتصفح ده مش بيدعم الفيديو.</video><p style="margin:8px 2px 0;font-size:12px">دقيقة واحدة تشرح تمريني: تقسيم الملفات، القفل بكلمة سر، والإرسال على واتساب.</p></div>
+
+
+  
+
+  <div class="section-head" style="margin-top:14px"><h2>عن البرنامج</h2><span class="rule"></span></div>
+  <div class="prose"><p>تمريني تطبيق تمارين في البيت، من غير أدوات ومن غير جيم. فيه خطة 4 أسابيع × 3 أيام للمبتدئ: تسخين، تمارين بالمجموعات والتكرارات، راحة بينهم، وتهدئة في الآخر.</p><p>لما تدوس «ابدأ تمرين النهاردة» بتفتح شاشة جلسة بتعدّ معاك: تايمر كبير، التمرين الحالي واللي بعده، إيقاف مؤقت وتخطي، وصوت واهتزاز في آخر كل مجموعة — وطريقة العمل الصح مكتوبة تحت التمرين.</p><p>تقدّمك بيتخزن على جهازك: الجلسات اللي خلصتها، الأيام المتتالية، والتزامك في الأسبوع. مفيش حساب ولا سيرفر، وكل حاجة شغالة من غير نت بعد أول فتحة.</p></div>
+
+  <div class="section-head" style="margin-top:18px"><h2>المميزات</h2><span class="rule"></span></div>
+  <div class="prose"><ul class="feat"><li>خطة 4 أسابيع × 3 أيام للمبتدئ (تسخين، تمارين، راحة، تهدئة)</li><li>شاشة جلسة متابعة: تايمر كبير، التمرين اللي بعده، إيقاف مؤقت وتخطي</li><li>صوت واهتزاز في آخر كل مجموعة</li><li>اختيار العضلة: تمارين لكل مجموعة مع طريقة العمل الصح والنسخة الأسهل</li><li>تقدّمك محفوظ على جهازك: الجلسات والأيام المتتالية والتزام الأسبوع</li><li>وضع ليلي، وشغال من غير نت بعد أول فتحة</li></ul></div>
+
+  <div class="section-head" style="margin-top:18px"><h2>التثبيت</h2><span class="rule"></span></div>
+  <div class="steps">
+    <ol>
+      <li>افتح اللينك في <b>كروم</b> على الأندرويد.</li>
+      <li>دوس على النقط التلاتة <b>⋮</b> فوق يمين.</li>
+      <li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> أو <b>«تثبيت التطبيق»</b>.</li>
+      <li>دوس <b>«إضافة»</b>، وهتلاقي الأيقونة على شاشتك.</li>
+    </ol>
+    <p class="ios">على الآيفون: من سفاري دوس زرار المشاركة ← «إضافة إلى الشاشة الرئيسية».</p>
+  </div>
+
+  <div class="section-head" style="margin-top:18px"><h2>إزاي تستخدمه</h2><span class="rule"></span></div>
+  <div class="steps"><ol><li>اختار نوع الملف من التبويبات اللي فوق: ملف، صور، نص، أو صفحة ويب.</li><li>من «اختيار الملف» حدد الملف أو الصور اللي عايز تحوّلها — تقدر تختار أكتر من صورة مع بعض.</li><li>من «إعدادات الملف» اختار مقاس الصفحة وطريقة العمل الصح لكل تمرين.</li><li>اختار التمرين ودوس «ابدأ»، والتايمر بيمشي معاك مجموعة بمجموعة.</li><li>كل حاجة بتحصل على جهازك، والتطبيق مش بيرفع ملفاتك لأي مكان.</li></ol></div>
+
+  <div class="section-head" style="margin-top:18px"><h2>قيّم تمريني</h2><span class="rule"></span></div><div class="review" id="reviewBox"><div class="avg" id="avgWrap" hidden><b id="avgNum">0</b><span class="stars" id="avgStars"></span><span id="avgCount"></span></div><form id="reviewForm" autocomplete="off"><div class="row"><label class="star" aria-label="1 نجوم">★</label><label class="star" aria-label="2 نجوم">★</label><label class="star" aria-label="3 نجوم">★</label><label class="star" aria-label="4 نجوم">★</label><label class="star" aria-label="5 نجوم">★</label></div><input type="text" name="name" maxlength="60" placeholder="اسمك (اختياري)"><textarea name="comment" maxlength="600" placeholder="اكتب رأيك أو اقتراحك (اختياري)"></textarea><button class="btn btn-open" type="submit">إرسال التقييم</button><p class="note" id="reviewNote">التقييم بيظهر على طول تحت من غير اسمك.</p></form><div class="reviews" id="reviewList"></div></div>
+
+  <div class="section-head" style="margin-top:18px"><h2>QR البرنامج</h2><span class="rule"></span></div>
+  <div class="qrbox">
+    <img src="qr-tamrini.png" alt="QR كود لبرنامج تمريني">
+    <div>
+      <h4>امسح الكود وافتح تمريني</h4>
+      <p>نزّل الصورة واطبعها أو ابعتها لحد.</p>
+      <a class="btn btn-install" href="qr-tamrini.png" download="aslan-tamrini-qr.png">تنزيل صورة الـQR</a>
+    </div>
+  </div>
+
+  <div class="suggest"><p>في حاجة مش شغالة؟ ابعتلنا.</p><button class="btn btn-install" type="button" onclick="aslanReport()">ابلغ عن مشكلة</button></div>
+<script>function aslanReport(){var t=prompt("اكتب المشكلة اللي قابلتك:");if(!t)return;var b=new URLSearchParams();b.set("type","problem");b.set("app","tamrini");b.set("comment",t);fetch('https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec',{method:"POST",body:b}).then(function(r){return r.json()}).then(function(d){var ok=!!(d&&d.ok);alert(ok?"وصلتنا، شكرًا!":"مقدرناش نبعت، جرّب تاني.");if(ok&&window.aslanNotes)setTimeout(window.aslanNotes,900);}).catch(function(){alert("مفيش نت، جرّب تاني.");});}</script>
+<div id="notesWrap" hidden><div class="section-head" style="margin-top:18px"><h2>ملاحظات الزوار</h2><span class="rule"></span></div><div class="reviews" id="notesList"></div></div>
+<script>(function(){
+  var EP='https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec', NAME='تمريني';
+  var w=document.getElementById('notesWrap'), l=document.getElementById('notesList');
+  if(!w||!l) return;
+  function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function fmt(d){ try{ var t=new Date(d); if(isNaN(t.getTime())) return ''; return t.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return ''; } }
+  function load(){ fetch(EP,{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+    var ns=((d&&d.notes)||[]).filter(function(m){ return m.t==='problem' && m.p===NAME; }).slice(0,6);
+    if(!ns.length) return;
+    l.innerHTML=ns.map(function(m){
+      return '<div class="rv"><div class="rvt"><span class="rvs" style="font-size:12px">ملاحظة</span><span class="rvd">'+fmt(m.d)+'</span></div><p>'+esc(m.x)+'</p></div>';
+    }).join('');
+    w.hidden=false;
+  }).catch(function(){}); }
+  load();
+  window.aslanNotes=load;
+})();</script>
+
+  <div class="foot">
+    <a class="btn-more" href="./">← رجوع لكل البرامج</a><br>
+    <span>Aslan Store — أصلان ستور</span> · <a class="btn-more" href="dashboard">لوحة التحكم</a><br>
+    <span class="sig"><img src="ali-emblem.png" alt="">صانع التطبيق: علي أحمد</span>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <button class="sheet-close" id="sheetClose" aria-label="إغلاق">✕</button>
+  <h3 id="sheetTitle">تثبيت <span id="appName">التطبيق</span></h3>
+  <p class="sub">التثبيت بيخليه يفتح لوحده زي أي تطبيق على الموبايل.</p>
+  <ol>
+    <li>افتح اللينك في <b>كروم</b> على الأندرويد.</li>
+    <li>دوس على النقط التلاتة <b>⋮</b> فوق يمين.</li>
+    <li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> أو <b>«تثبيت التطبيق»</b>.</li>
+    <li>دوس <b>«إضافة»</b>، وهتلاقي الأيقونة على شاشتك.</li>
+  </ol>
+  <p class="ios">على الآيفون: من سفاري دوس زرار المشاركة ← «إضافة إلى الشاشة الرئيسية».</p>
+  <a class="btn btn-open" id="sheetOpen" href="#">افتح اللينك</a>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='aslan-theme';
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  function saved(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    var b=document.getElementById('themeBtn'); if(b) b.textContent = (t==='dark'?'☀':'☾');
+    var m=document.querySelector('meta[name=theme-color]'); if(m) m.setAttribute('content', t==='dark'?'#0A141E':'#0B1B2B');
+  }
+  apply(saved()||(mq.matches?'dark':'light'));
+  mq.addEventListener&&mq.addEventListener('change',function(e){ if(!saved()) apply(e.matches?'dark':'light'); });
+  window.aslanTheme={
+    toggle:function(){
+      var next=(root.getAttribute('data-theme')==='dark')?'light':'dark';
+      apply(next); try{localStorage.setItem(KEY,next)}catch(e){}
+    }
+  };
+})();
+
+function aslanShare(name,url,ev){
+  if(ev) ev.preventDefault();
+  var text=name+' — برنامج من Aslan Store\n'+url;
+  var wa='https://wa.me/?text='+encodeURIComponent(text);
+  var w=window.open(wa,'_blank');
+  if(!w) location.href=wa;
+  return false;
+}
+
+(function(){
+  var body=document.body, scrim=document.getElementById('scrim'), sheet=document.getElementById('sheet');
+  var nameEl=document.getElementById('appName'), openEl=document.getElementById('sheetOpen');
+  function openSheet(app,url){
+    nameEl.textContent=app; openEl.href=url;
+    scrim.hidden=false; sheet.hidden=false;
+    requestAnimationFrame(function(){ body.classList.add('sheet-open'); });
+  }
+  function closeSheet(){
+    body.classList.remove('sheet-open');
+    setTimeout(function(){ scrim.hidden=true; sheet.hidden=true; }, 280);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.btn-install[data-app]'), function(b){
+    b.addEventListener('click', function(e){ e.preventDefault(); openSheet(b.dataset.app, b.dataset.url); });
+  });
+  document.getElementById('sheetClose').addEventListener('click', closeSheet);
+  scrim.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSheet(); });
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+})();
+
+(function(){
+  var API='https://abacus.jasoncameron.dev', NS='aslanstore', QK='aslan-queue-v1', CK='aslan-counts-v1';
+  function read(k,d){try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}}
+  function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function paint(key,v){
+    if(typeof v!=='number') return;
+    var els=document.querySelectorAll('[data-count="'+key+'"]');
+    for(var i=0;i<els.length;i++){ els[i].textContent=v.toLocaleString('en-US')+' فتح'; els[i].hidden=false; }
+    var c=read(CK,'{}'); c[key]=v; write(CK,c);
+  }
+  function cached(key){ var c=read(CK,'{}'); if(typeof c[key]==='number') paint(key,c[key]); }
+  function queue(key){
+    var q=read(QK,'[]'); if(q.indexOf(key)<0){ q.push(key); write(QK,q); }
+  }
+  function flush(){
+    var q=read(QK,'[]'); if(!q.length) return;
+    write(QK,[]);
+    q.forEach(function(k){ hit(k); });
+  }
+  function hit(key){
+    if(navigator.onLine===false){ queue(key); return; }
+    fetch(API+'/hit/'+NS+'/'+key,{cache:'no-store'}).then(function(r){return r.json()})
+      .then(function(d){ if(d&&typeof d.value==='number') paint(key,d.value); else queue(key); })
+      .catch(function(){ queue(key); });
+  }
+  function get(key){
+    if(navigator.onLine===false) return;
+    fetch(API+'/get/'+NS+'/'+key,{cache:'no-store'}).then(function(r){
+      if(r.status===404){ paint(key,0); return null; }
+      return r.json();
+    }).then(function(d){ if(d&&typeof d.value==='number') paint(key,d.value); }).catch(function(){});
+  }
+  window.addEventListener('online',flush);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) flush(); });
+  flush();
+  window.aslanCount={hit:hit,get:get,flush:flush};
+  var els=document.querySelectorAll('[data-count]');
+  for(var i=0;i<els.length;i++){ cached(els[i].getAttribute('data-count')); get(els[i].getAttribute('data-count')); }
+  // register this page visit once per load
+  var page=document.body.getAttribute('data-visit');
+  if(page) hit(page);
+})();
+
+(function(){
+  var EP='https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec', app=document.body.getAttribute('data-app')||'';
+  if(!EP||!app) return;
+  var box=document.getElementById('reviewBox'); if(!box) return;
+  var stars=box.querySelectorAll('.star'), form=document.getElementById('reviewForm'), note=document.getElementById('reviewNote'), listEl=document.getElementById('reviewList');
+  var rating=0;
+  function paint(n){ for(var i=0;i<stars.length;i++){ stars[i].classList.toggle('on', i<n); } }
+  for(var i=0;i<stars.length;i++){ (function(i){ stars[i].addEventListener('click',function(){ rating=i+1; paint(rating); }); })(i); }
+  function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function fmt(d){
+    try{ var t=new Date(d); if(isNaN(t.getTime())) return ''; return t.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return ''; }
+  }
+  function render(reviews, avg, count){
+    var w=document.getElementById('avgWrap');
+    if(count>0){
+      var full=Math.round(avg);
+      document.getElementById('avgNum').textContent=avg.toFixed(1);
+      document.getElementById('avgStars').textContent='★★★★★'.slice(0,full)+'☆☆☆☆☆'.slice(0,5-full);
+      document.getElementById('avgCount').textContent=count+' تقييم';
+      w.hidden=false;
+    } else { w.hidden=true; }
+    if(!listEl) return;
+    if(!reviews||!reviews.length){ listEl.innerHTML='<p class="empty-rv">لسه مفيش تقييمات. كن أول واحد يقيّم.</p>'; return; }
+    listEl.innerHTML=reviews.map(function(x){
+      var n=Math.max(1,Math.min(5,parseInt(x.r,10)||0));
+      var s='★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
+      return '<div class="rv"><div class="rvt"><span class="rvs">'+s+'</span><span class="rvd">'+fmt(x.d)+'</span></div>'+(x.c?'<p>'+esc(x.c)+'</p>':'')+'</div>';
+    }).join('');
+  }
+  function load(){
+    fetch(EP+'?app='+encodeURIComponent(app),{cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var a=(d&&d.apps&&d.apps[app])||{avg:0,count:0};
+        render((d&&d.reviews)||[], a.avg||0, a.count||0);
+      }).catch(function(){});
+  }
+  load();
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!rating){ note.className='note'; note.textContent='اختار عدد النجوم الأول.'; return; }
+    var btn=form.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='جاري الإرسال…';
+    var body=new URLSearchParams();
+    body.set('app',app); body.set('rating',String(rating));
+    body.set('name',form.elements.name.value||''); body.set('comment',form.elements.comment.value||'');
+    body.set('company','');
+    fetch(EP,{method:'POST',body:body}).then(function(r){return r.json()})
+      .then(function(d){
+        if(d&&d.ok){
+          form.reset(); rating=0; paint(0);
+          note.className='note ok'; note.textContent='شكرًا! تقييمك ظهر تحت.';
+          setTimeout(load,600);
+        } else { note.className='note'; note.textContent='مقدرناش نسجل التقييم، جرّب تاني.'; }
+      })
+      .catch(function(){ note.className='note'; note.textContent='مفيش نت دلوقتي، جرّب تاني.'; })
+      .then(function(){ btn.disabled=false; btn.textContent='إرسال التقييم'; });
+  });
+})();
+</script>
+</body>
+</html>
