@@ -194,7 +194,12 @@ h1,h2,h3{letter-spacing:0;text-wrap:balance}
 .section-head{margin:26px 4px 12px}
 .new-row{transition:transform .16s ease,border-color .16s ease}
 .new-row:hover{border-color:var(--gold)}
-@media (prefers-reduced-motion:reduce){.card,.btn{transition:none}}
+.shopfront{display:block;max-width:250px;margin:2px auto 14px;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .18s ease}
+.shopfront:active{transform:scale(.985)}
+.shopfront svg{display:block;width:100%;height:auto;overflow:visible}
+.shopfront .sf-slot{fill:var(--soft);stroke:var(--line);stroke-width:1;transform-box:fill-box;transform-origin:center;transform:scale(.55);opacity:.4;transition:transform .26s ease,opacity .26s ease}
+.shopfront .sf-slot.on{fill:var(--gold);stroke:var(--gold-dark);opacity:1;transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.card,.btn{transition:none}.shopfront,.shopfront .sf-slot{transition:none}.shopfront .sf-slot,.shopfront .sf-slot.on{transform:none}}
 </style>
 </head>
 <body data-visit="opens-store">
@@ -213,7 +218,8 @@ h1,h2,h3{letter-spacing:0;text-wrap:balance}
   </div>
 
   <div style="margin:0 4px 10px"><a class="btn btn-install" href="top">🏆 الأكتر تحميلًا</a></div>
-  <div class="section-head"><h2>البرامج</h2><span class="count">٦</span><span class="rule"></span></div>
+  <a class="shopfront" href="#list" aria-label="واجهة الأستور — بتوضّح البرامج اللي فيه"><svg viewBox="0 0 260 160" role="img" aria-hidden="true" focusable="false"><rect x="18" y="44" width="224" height="102" rx="12" fill="var(--card)" stroke="var(--line)"/><g><rect x="14" y="26" width="28" height="20" rx="3" fill="var(--gold)"/><rect x="42" y="26" width="28" height="20" rx="3" fill="var(--soft)"/><rect x="70" y="26" width="28" height="20" rx="3" fill="var(--gold)"/><rect x="98" y="26" width="28" height="20" rx="3" fill="var(--soft)"/><rect x="126" y="26" width="28" height="20" rx="3" fill="var(--gold)"/><rect x="154" y="26" width="28" height="20" rx="3" fill="var(--soft)"/><rect x="182" y="26" width="28" height="20" rx="3" fill="var(--gold)"/><rect x="210" y="26" width="28" height="20" rx="3" fill="var(--soft)"/></g><rect x="14" y="44" width="224" height="3" rx="1.5" fill="var(--gold-dark)" opacity=".55"/><rect x="40" y="72" width="136" height="64" rx="9" fill="var(--soft)" stroke="var(--line)"/><rect class="sf-slot" x="53" y="78" width="22" height="22" rx="6" style="--i:0"/><rect class="sf-slot" x="82" y="78" width="22" height="22" rx="6" style="--i:1"/><rect class="sf-slot" x="111" y="78" width="22" height="22" rx="6" style="--i:2"/><rect class="sf-slot" x="140" y="78" width="22" height="22" rx="6" style="--i:3"/><rect class="sf-slot" x="53" y="107" width="22" height="22" rx="6" style="--i:4"/><rect class="sf-slot" x="82" y="107" width="22" height="22" rx="6" style="--i:5"/><rect class="sf-slot" x="111" y="107" width="22" height="22" rx="6" style="--i:6"/><rect class="sf-slot" x="140" y="107" width="22" height="22" rx="6" style="--i:7"/><rect x="186" y="86" width="44" height="60" rx="7" fill="var(--soft)" stroke="var(--line)"/><circle cx="193" cy="118" r="2.6" fill="var(--gold-dark)"/><rect x="18" y="144" width="224" height="4" rx="2" fill="var(--line)"/></svg></a>
+  <div class="section-head"><h2>البرامج</h2><span class="count" id="appCount">٧</span><span class="rule"></span></div>
   <main class="list" id="list">
     <article class="card" data-search="تمريني تمارين رياضة لياقة جيم عضلات خطة أسابيع تمارين في البيت من غير أدوات">
       <img class="app-icon" src="icon-tamrini.png" alt="أيقونة تمريني" loading="lazy">
@@ -464,6 +470,15 @@ function aslanShare(name,url,ev){
   scrim.addEventListener('click', closeSheet);
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSheet(); });
   var gs=document.getElementById('goSubmit'); if(gs && /pages\.dev$/.test(location.hostname)) gs.setAttribute('href','submit');
+  (function(){
+    var sf=document.querySelector('.shopfront'); if(!sf) return;
+    var cards=document.querySelectorAll('#list .card');
+    var slots=sf.querySelectorAll('.sf-slot');
+    for(var i=0;i<slots.length;i++){ if(i<cards.length) slots[i].classList.add('on'); }
+    var c=document.getElementById('appCount');
+    if(c) c.textContent=String(cards.length).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]});
+  })();
+
   if('serviceWorker' in navigator){
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
