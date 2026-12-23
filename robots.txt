@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /dashboard
+Disallow: /dashboard.html
 
 Sitemap: https://aslan-store.pages.dev/sitemap.xml

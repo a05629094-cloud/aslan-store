@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتصل بنا — Aslan Store (أصلان ستور)</title>
+<meta name="description" content="ابعت رسالة لصاحب أصلان ستور: سؤال، مشكلة في برنامج، اقتراح، أو طلب يخص بياناتك. الرسالة بتوصل مباشرة.">
+<link rel="canonical" href="https://aslan-store.pages.dev/contact">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0B1B2B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aslan Store">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="اتصل بنا — Aslan Store">
+<meta property="og:url" content="https://aslan-store.pages.dev/contact">
+<meta property="og:image" content="https://aslan-store.pages.dev/og-image-3.png">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="./icon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
+<link rel="stylesheet" href="./pages.css">
+<style>
+  .form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin:22px 0}
+  .form label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+  .form input,.form select,.form textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--cream);
+    border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 14px}
+  .form textarea{min-height:150px;resize:vertical}
+  .form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .form button{font:inherit;font-weight:800;font-size:16px;color:#fff;background:#0B1B2B;border:0;border-radius:12px;
+    padding:12px 22px;cursor:pointer;min-height:48px}
+  .form button:disabled{opacity:.6;cursor:default}
+  .msg{margin:12px 0 0;font-size:14.5px;line-height:1.9}
+  .msg.ok{color:#1E6B4E}
+  .msg.err{color:#A33A2B}
+  .hint{font-size:13px;color:var(--muted);margin:-8px 0 14px}
+</style>
+<script>try{var t=localStorage.getItem('aslan-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="site-head"><div class="inner">
+  <a class="brand" href="./"><img src="./icon-192.png" alt="أيقونة أصلان ستور" width="30" height="30">Aslan Store</a>
+  <nav class="site-nav" aria-label="روابط الموقع">
+    <a href="./about">عن الموقع</a>
+    <a href="./faq">أسئلة شائعة</a>
+    <a href="./contact" aria-current="page">اتصل بنا</a>
+    <a href="./privacy">الخصوصية</a>
+    <a href="./terms">الشروط</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="./">أصلان ستور</a> ← اتصل بنا</p>
+  <h1>اتصل بنا</h1>
+  <p class="lede">الرسالة اللي بتكتبها هنا بتوصل لصاحب الموقع مباشرة، وبتتحفظ في جدول الرسائل عنده. مش محتاج حساب ولا تسجيل.</p>
+
+  <p>استخدم الفورم ده لو عندك سؤال عن أي برنامج، أو لقيت مشكلة، أو عندك اقتراح، أو عايز تطلب حذف تقييم أو أي بيانات كتبتها. لو بتشتكي من مشكلة في برنامج معين، اكتب اسم البرنامج وإيه اللي حصل بالظبط — ولو تقدر، نوع الموبايل أو المتصفح.</p>
+
+  <form class="form" id="contactForm" autocomplete="on">
+    <label for="cName">اسمك (اختياري)</label>
+    <input id="cName" name="name" type="text" maxlength="60" placeholder="اكتب اسمك لو حابب">
+
+    <label for="cKind">نوع الرسالة</label>
+    <select id="cKind" name="kind">
+      <option value="سؤال">سؤال عن برنامج</option>
+      <option value="مشكلة">مشكلة في برنامج</option>
+      <option value="اقتراح">اقتراح</option>
+      <option value="طلب بيانات">طلب يخص بياناتي</option>
+      <option value="إضافة برنامج">عايز أضيف برنامجي</option>
+      <option value="حاجة تانية">حاجة تانية</option>
+    </select>
+
+    <label for="cApp">البرنامج (لو الرسالة عن برنامج معين)</label>
+    <select id="cApp" name="app">
+      <option value="">مش عن برنامج معين</option>
+      <option value="وِرد">وِرد</option>
+      <option value="دراستي">دراستي</option>
+      <option value="موداتي">موداتي</option>
+      <option value="ترجمو">ترجمو</option>
+      <option value="ملفي">ملفي</option>
+      <option value="مطبخي">مطبخي</option>
+      <option value="الموقع">الموقع نفسه</option>
+    </select>
+
+    <label for="cBack">وسيلة للرد (اختياري)</label>
+    <input id="cBack" name="back" type="text" maxlength="80" placeholder="إيميل أو رقم واتساب لو عايز رد">
+    <p class="hint">لو مكتبتش وسيلة تواصل، هقرا الرسالة وأعمل اللي فيها، بس مش هقدر أرد عليك.</p>
+
+    <label for="cText">الرسالة</label>
+    <textarea id="cText" name="text" maxlength="1500" required placeholder="اكتب التفاصيل هنا…"></textarea>
+
+    <button type="submit" id="cSend">إرسال الرسالة</button>
+    <p class="msg" id="cMsg" role="status"></p>
+  </form>
+
+  <h2>طرق تانية للتواصل</h2>
+  <ul>
+    <li><strong>مشكلة في برنامج:</strong> جوه صفحة البرنامج فيه زرار «ابلّغ عن مشكلة» بيوصل الرسالة على طول ومعاها اسم البرنامج.</li>
+    <li><strong>عايز تعرض برنامجك:</strong> استخدم صفحة <a href="./submit">إضافة برنامج</a>، الطلب بيتبعت من هناك وبيتراجع.</li>
+    <li><strong>تقييم برنامج:</strong> من صفحة البرنامج نفسها — نجوم وتعليق، والتعليق بيظهر على الصفحة من غير اسمك.</li>
+  </ul>
+
+  <h2>وقت الرد</h2>
+  <p>الرسائل بقراها بنفسي، غالبًا في يوم أو تلاتة. لو الرسالة عن مشكلة بتوقف برنامج عن الشغل، اكتبها في أول سطر عشان أشوفها بسرعة. طلبات البيانات (زي حذف تقييم) بتتنفذ في مدة أقصاها ٣٠ يوم زي ما مكتوب في <a href="./privacy">سياسة الخصوصية</a>.</p>
+
+  <p>ولو بتسأل عن حاجة عامة، يمكن تلاقي الإجابة أسرع في <a href="./faq">الأسئلة الشائعة</a>.</p>
+
+  <div class="next">
+    <a href="./faq">الأسئلة الشائعة</a>
+    <a href="./about">عن الموقع</a>
+    <a href="./privacy">سياسة الخصوصية</a>
+  </div>
+</main>
+
+<footer class="site-foot"><div class="inner">
+  <div class="row"><a href="./">كل البرامج</a><a href="./about">عن الموقع</a><a href="./faq">أسئلة شائعة</a><a href="./contact">اتصل بنا</a><a href="./privacy">الخصوصية</a><a href="./terms">الشروط</a><a href="./updates">آخر التحديثات</a></div>
+  <p style="margin:0">Aslan Store — أصلان ستور · كل البرامج مجانية. صانع التطبيق: علي أحمد.</p>
+</div></footer>
+
+<script>
+(function(){
+  var EP='https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec';
+  var f=document.getElementById('contactForm'), msg=document.getElementById('cMsg'), btn=document.getElementById('cSend');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=f.elements.name.value.trim(), kind=f.elements.kind.value, app=f.elements.app.value,
+        back=f.elements.back.value.trim(), text=f.elements.text.value.trim();
+    if(!text){ msg.className='msg err'; msg.textContent='اكتب نص الرسالة الأول.'; return; }
+    var body='النوع: '+kind+'\n'+(app?('البرنامج: '+app+'\n'):'')+(name?('الاسم: '+name+'\n'):'')+
+             (back?('للرد: '+back+'\n'):'')+'\n'+text;
+    btn.disabled=true; var old=btn.textContent; btn.textContent='جاري الإرسال…';
+    var p=new URLSearchParams(); p.set('type','problem'); p.set('app','store'); p.set('comment',body.slice(0,1800));
+    fetch(EP,{method:'POST',body:p}).then(function(r){return r.json()}).then(function(d){
+      if(d&&d.ok){ f.reset(); msg.className='msg ok'; msg.textContent='وصلت الرسالة، شكرًا. لو كتبت وسيلة للرد هرد عليك.'; }
+      else { msg.className='msg err'; msg.textContent='مقدرناش نسجّل الرسالة، جرّب تاني بعد شوية.'; }
+    }).catch(function(){ msg.className='msg err'; msg.textContent='مفيش اتصال بالإنترنت دلوقتي، جرّب تاني.'; })
+      .then(function(){ btn.disabled=false; btn.textContent=old; });
+  });
+})();
+</script>
+</body>
+</html>
