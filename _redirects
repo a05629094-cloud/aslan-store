@@ -1,0 +1,13 @@
+# صفحات .html القديمة تتقدّم بنسخة 200 (rewrite) بدل تحويل 308
+# كده أي لينك أو بوكمارك قديم بيفتح على طول، حتى لو المتصفح عليه نسخة قديمة من الـservice worker
+/dashboard.html    /dashboard    200
+/submit.html       /submit       200
+/wird.html         /wird         200
+/derasaty.html     /derasaty     200
+/modaty.html       /modaty       200
+/targemo.html      /targemo      200
+/melfy.html        /melfy        200
+/matbakhy.html     /matbakhy     200
+/updates.html      /updates      200
+/en.html           /en           200
+/index.html        /             200
