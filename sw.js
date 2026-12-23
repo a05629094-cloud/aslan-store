@@ -1,4 +1,4 @@
-const CACHE='aslan-store-v22';
+const CACHE='aslan-store-v23';
 const ASSETS=['./','./index.html','./wird.html','./derasaty.html','./modaty.html','./targemo.html','./melfy.html','./matbakhy.html','./updates.html','./cairo-arabic.woff2','./creator-badge.png'];
 
 /* الصفحات بتنعملها إعادة توجيه 308 من .html لغير .html.
@@ -30,7 +30,12 @@ self.addEventListener('fetch',e=>{
   let u; try{u=new URL(req.url);}catch(_){return;}
   if(u.origin!==location.origin) return;
   if(/(\/dashboard(\.html)?|\/sw\.js|\/submit(\.html)?)$/.test(u.pathname)){
-    e.respondWith(fetch(new Request(req.url,{cache:'no-store'})).catch(()=>caches.match(req)));
+    /* الصفحات دي بتتعملها إعادة توجيه من .html، فلازم نرجّع نسخة نضيفة للتنقل */
+    e.respondWith(
+      fetch(new Request(req.url,{cache:'no-store'}))
+        .then(fresh)
+        .catch(()=>caches.match(req).then(fresh))
+    );
     return;
   }
   e.respondWith(
