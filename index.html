@@ -194,7 +194,8 @@ h1,h2,h3{letter-spacing:0;text-wrap:balance}
 .section-head{margin:26px 4px 12px}
 .new-row{transition:transform .16s ease,border-color .16s ease}
 .new-row:hover{border-color:var(--gold)}
-.card{position:relative;border-bottom-width:3px;transition:transform .24s cubic-bezier(.2,.9,.25,1)}
+.shelf{position:relative;padding-bottom:10px;border-bottom:5px solid var(--line);border-radius:0 0 8px 8px}
+.card{position:relative;border-bottom-width:1px;border-inline-start:5px solid var(--chip);transition:transform .24s cubic-bezier(.2,.9,.25,1)}
 .card::after{content:attr(data-name);position:absolute;inset-inline-start:-6px;bottom:12px;max-width:96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;font-weight:700;color:var(--gold-dark);background:var(--chip);border:1px solid var(--chip-line);border-radius:6px;padding:1px 6px;pointer-events:none}
 .card .lid{position:absolute;inset-inline:6px;top:-7px;height:9px;border-radius:7px 7px 0 0;background:var(--chip);border:1px solid var(--chip-line);border-bottom:0;transform-origin:top center;transform:rotateX(0deg);transition:transform .26s ease;pointer-events:none;z-index:2}
 .card .app-icon{transition:transform .24s cubic-bezier(.2,.9,.25,1)}
@@ -540,6 +541,8 @@ function aslanShare(name,url,ev){
       var c=cards[i], h=c.querySelector('h3');
       if(h) c.setAttribute('data-name', h.textContent.trim());
       var lid=document.createElement('span'); lid.className='lid'; c.appendChild(lid);
+      var sh=document.createElement('div'); sh.className='shelf';
+      if(c.parentNode){ c.parentNode.insertBefore(sh,c); sh.appendChild(c); }
     }
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function openBox(card,url){
