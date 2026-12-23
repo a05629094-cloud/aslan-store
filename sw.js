@@ -1,5 +1,5 @@
 const CACHE='aslan-store-v27';
-const ASSETS=['./','./index.html','./wird.html','./derasaty.html','./modaty.html','./targemo.html','./melfy.html','./matbakhy.html','./updates.html','./about.html','./faq.html','./privacy.html','./terms.html','./contact.html','./cairo-arabic.woff2','./creator-badge.png'];
+const ASSETS=['./','./index.html','./wird.html','./derasaty.html','./modaty.html','./targemo.html','./melfy.html','./matbakhy.html','./updates.html','./cairo-arabic.woff2','./creator-badge.png'];
 
 /* الصفحات بتنعملها إعادة توجيه 308 من .html لغير .html.
    الردود دي لو اتخزنت زي ما هي أو اترجعت للتنقل، المتصفح بيرفضها (ERR_FAILED).
