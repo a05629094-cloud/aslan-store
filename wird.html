@@ -14,7 +14,7 @@
 <title>وِرد — Aslan Store (أصلان ستور)</title>
 <meta name="description" content="مصحف كامل وأذكار وسبحة ومواقيت صلاة، وبيشتغل من غير نت.">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://aslan-store.pages.dev/wird.html">
+<link rel="canonical" href="https://aslan-store.pages.dev/wird">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aslan Store">
 <meta property="og:locale" content="ar_EG">
@@ -256,7 +256,7 @@ body.sheet-open .sheet{transform:translateY(0)}
 
   <div class="foot">
     <a class="btn-more" href="./">← رجوع لكل البرامج</a><br>
-    <span>Aslan Store — أصلان ستور</span> · <a class="btn-more" href="dashboard.html">لوحة التحكم</a><br>
+    <span>Aslan Store — أصلان ستور</span> · <a class="btn-more" href="dashboard">لوحة التحكم</a><br>
     <span class="sig"><img src="creator-badge.png" alt="">صانع التطبيقات: علي أحمد</span>
   </div>
 </div>
@@ -317,7 +317,7 @@ function aslanShare(name,url,ev){
     body.classList.remove('sheet-open');
     setTimeout(function(){ scrim.hidden=true; sheet.hidden=true; }, 280);
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.btn-install'), function(b){
+  Array.prototype.forEach.call(document.querySelectorAll('.btn-install[data-app]'), function(b){
     b.addEventListener('click', function(e){ e.preventDefault(); openSheet(b.dataset.app, b.dataset.url); });
   });
   document.getElementById('sheetClose').addEventListener('click', closeSheet);
