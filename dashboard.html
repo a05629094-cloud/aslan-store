@@ -256,9 +256,15 @@ html[data-theme="dark"] .addapp input[type=text],html[data-theme="dark"] .addapp
 .addapp .hint{background:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:7px 10px;margin:6px 0 0}
 .addapp .hint.ok{border-style:solid;border-color:var(--gold-dark);background:var(--chip);color:var(--gold-dark);font-weight:700}
 .addapp .hint.ok b{font-family:ui-monospace,Menlo,monospace}
-.addapp .iconpv{display:none;align-items:center;gap:10px;margin-top:8px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
-.addapp .iconpv.on{display:flex}
-.addapp .iconpv img{width:46px;height:46px;border-radius:11px;object-fit:cover;background:#fff;border:1px solid var(--line);flex:0 0 auto}
+.addapp .filehide{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0;margin:0;overflow:hidden;clip:rect(0 0 0 0)}
+.addapp .pick{display:flex;align-items:center;gap:10px;margin-top:8px;background:var(--soft);border:1.5px dashed #D8CDB4;border-radius:12px;padding:9px 11px}
+.addapp .pick.has{border-style:solid;border-color:var(--gold-dark);background:var(--chip)}
+.addapp .pick img{width:46px;height:46px;border-radius:11px;object-fit:cover;background:#fff;border:1px solid var(--line);flex:0 0 auto}
+.addapp .pick .pvtx{min-width:0;flex:1}
+.addapp .pick .pvtx b{display:block;font-size:13px;color:var(--navy);word-break:break-all;font-weight:700}
+.addapp .pick .pvtx span{font-size:11.5px;color:var(--muted)}
+.addapp .pickbtn{flex:0 0 auto;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--gold-dark);background:var(--card);border:1px solid var(--gold);border-radius:10px;padding:9px 13px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.addapp .pickbtn:active{transform:scale(.97)}
 .addapp .pvtx{min-width:0}
 .addapp .pvtx b{display:block;font-size:12.5px;color:var(--navy);word-break:break-all}
 .addapp .pvtx span{font-size:11.5px;color:var(--muted)}
@@ -335,8 +341,12 @@ html[data-theme="dark"] .addapp input[type=text],html[data-theme="dark"] .addapp
   <p class="err" id="err-naUrl"></p>
   <p class="hint" id="naSeo" hidden>الرابط في الأستور: <b id="naSeoTxt" dir="ltr">—</b></p>
   <label for="naIcon">أيقونة البرنامج<span class="rq">*</span> <span class="opt">(صورة مربّعة PNG)</span></label>
-  <input type="file" id="naIcon" accept="image/png,image/jpeg">
-  <div class="iconpv" id="naIconPv"><img id="naIconImg" alt=""><div class="pvtx"><b id="naIconName" dir="ltr"></b><span id="naIconSize"></span></div></div>
+  <input type="file" id="naIcon" accept="image/png,image/jpeg" class="filehide">
+  <div class="pick" id="naIconPv">
+    <img id="naIconImg" alt="" hidden>
+    <div class="pvtx"><b id="naIconName">لسه مختارتش صورة</b><span id="naIconSize">PNG أو JPG — مربّعة أفضل</span></div>
+    <button type="button" class="pickbtn" id="naPickBtn" onclick="document.getElementById('naIcon').click()">اختار صورة</button>
+  </div>
   <p class="err" id="err-naIcon"></p>
   <label for="naVideo">لينك فيديو الشرح <span class="opt">(اختياري — mp4)</span></label>
   <input type="url" id="naVideo" placeholder="https://…/explainer.mp4" dir="ltr" inputmode="url" autocapitalize="none" spellcheck="false">
@@ -371,7 +381,11 @@ html[data-theme="dark"] .addapp input[type=text],html[data-theme="dark"] .addapp
     document.getElementById('naIcon').value='';document.getElementById('naOut').hidden=true;
     var h=document.getElementById('naSlugHint');h.className='hint';h.textContent='اكتب الاسم بالإنجليزي، وهتشوف اسم الملف هنا';
     document.getElementById('naSeo').hidden=true;
-    document.getElementById('naIconPv').classList.remove('on');
+    document.getElementById('naIconPv').classList.remove('has');
+    document.getElementById('naIconImg').hidden=true;
+    document.getElementById('naIconName').textContent='لسه مختارتش صورة';
+    document.getElementById('naIconSize').textContent='PNG أو JPG — مربّعة أفضل';
+    document.getElementById('naPickBtn').textContent='اختار صورة';
     ['naName','naEn','naShort','naUrl','naIcon'].forEach(function(i){var el=document.getElementById(i);if(el)el.classList.remove('bad');var e=document.getElementById('err-'+i);if(e){e.textContent='';e.classList.remove('on')}});
     prog(null);busy(false);
   };
@@ -387,13 +401,16 @@ html[data-theme="dark"] .addapp input[type=text],html[data-theme="dark"] .addapp
   }
   document.getElementById('naEn').addEventListener('input',slugUpdate);
   document.getElementById('naIcon').addEventListener('change',function(){
-    var f=this.files&&this.files[0], box=document.getElementById('naIconPv');
-    if(!f){box.classList.remove('on');return;}
+    var f=this.files&&this.files[0], box=document.getElementById('naIconPv'), img=document.getElementById('naIconImg');
+    if(!f){box.classList.remove('has');img.hidden=true;
+      document.getElementById('naIconName').textContent='لسه مختارتش صورة';
+      document.getElementById('naIconSize').textContent='PNG أو JPG — مربّعة أفضل';
+      document.getElementById('naPickBtn').textContent='اختار صورة';return;}
     document.getElementById('naIconName').textContent=f.name;
     document.getElementById('naIconSize').textContent=(Math.round(f.size/1024))+' ك.ب · '+((f.name.split('.').pop()||'').toUpperCase());
-    var img=document.getElementById('naIconImg');
     if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);
-    var u=URL.createObjectURL(f);img.src=u;img.dataset.url=u;box.classList.add('on');
+    var u=URL.createObjectURL(f);img.src=u;img.dataset.url=u;img.hidden=false;
+    box.classList.add('has');document.getElementById('naPickBtn').textContent='غيّر الصورة';
     setErr('naIcon','');
   });
   ['naName','naShort','naUrl'].forEach(function(i){document.getElementById(i).addEventListener('input',function(){setErr(i,'')})});
