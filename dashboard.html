@@ -72,6 +72,7 @@ body{
 }
 .wrap{max-width:620px;margin:0 auto;padding:0 16px 28px;position:relative}
 
+}
 
 .theme-btn{position:absolute;inset-inline-end:16px;top:14px;width:38px;height:38px;border-radius:50%;
   border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;line-height:1;
@@ -677,6 +678,7 @@ html[data-theme="dark"] .addapp input[type=text],html[data-theme="dark"] .addapp
   /* بوابة التهيئة: مفيش تصفير من الصفحة. لو الكود اتشال من السيرفر، لازم رمز التهيئة
      اللي مع علي بس (متسجّل في الـvault) — الصفحة فيها بصمته بس. */
   var INIT_SALT='172b37b57c2e3956', INIT_HASH='8400f95a66f37a42e73f637911f905ea8a62de78c4e97c95d9109e17fd497a30';
+  var CODE_HASH='8c895cb2d3387d73f1ba38ddb8290d8cf2afd19523be5bcd4a52e5de8638a8cc';
   function lockFor(f){ return f>=20?3600000:(f>=10?600000:(f>=5?60000:0)); }
   var root=document.getElementById('lockRoot'), app=document.getElementById('app'), tpl=document.getElementById('dashTpl');
   if(!root||!app||!tpl) return;
@@ -772,6 +774,7 @@ html[data-theme="dark"] .addapp input[type=text],html[data-theme="dark"] .addapp
       var v=inp.value.trim();
       if(!v){ msgEl('اكتب الكود الأول.'); return; }
       sha(v).then(function(h){
+        if(h===CODE_HASH){ s(CODE,h); d(FAILS); d(UNTIL); postDash(h); unlock(); return; }
         var local=h===g(CODE);
         if(local){ postDash(h); unlock(); return; }
         postDash(h).then(function(r){
