@@ -308,8 +308,35 @@ h1,h2,h3,h4{letter-spacing:0;text-wrap:balance}
 
   <div class="suggest"><p>في حاجة مش شغالة؟ ابعتلنا.</p><button class="btn btn-install" type="button" onclick="aslanReport()">ابلغ عن مشكلة</button></div><script>function aslanReport(){var t=prompt("اكتب المشكلة اللي قابلتك:");if(!t)return;var b=new URLSearchParams();b.set("app","report-matbakhy");b.set("rating","5");b.set("name","");b.set("comment",t);fetch('https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec',{method:"POST",body:b}).then(function(r){return r.json()}).then(function(d){alert(d&&d.ok?"وصلتنا، شكرًا!":"مقدرناش نبعت، جرّب تاني.");}).catch(function(){alert("مفيش نت، جرّب تاني.");});}</script>
 
+  <div class="section-head" style="margin-top:18px"><h2>مين يستخدم مطبخي</h2><span class="rule"></span></div>
+  <div class="prose">
+    <p>مطبخي معمول للحظة اللي بتفتح فيها التلاجة وتلاقي بيض وطماطم وجبنة وحاجة من امبارح، ومش عارف تعمل إيه. بتكتب اللي عندك، والتطبيق يطلعلك أكلات تعملها من المكوّنات دي، وبدائل لو حاجة ناقصة، وطريقة الطبخ خطوة بخطوة.</p>
+    <p>بيفيد أكتر الطالب اللي ساكن لوحده أو بيطبخ لنفسه أول مرة، واللي عايز يستخدم اللي في البيت قبل ما يشتري حاجة جديدة. بدل ما تدور على وصفة محتاجة ٨ مكوّنات مش عندك، بتدور على اللي ينفع تعمله بمتاحك.</p>
+  </div>
+
+  <div class="section-head" style="margin-top:18px"><h2>إزاي تطلع منه أكل حقيقي</h2><span class="rule"></span></div>
+  <div class="prose">
+    <ul class="feat">
+      <li>اكتب المكوّنات الأساسية بس: بيض، طماطم، بصل، جبنة. التفاصيل الصغيرة زي الملح والزيت مش محتاجة كتابة.</li>
+      <li>ابدأ بالأكلات اللي بتتعمل في ٢٠ لـ ٣٠ دقيقة، لحد ما تتعود على الطريقة.</li>
+      <li>لو الوصفة محتاجة حاجة مش عندك، شوف البديل اللي بيقترحه التطبيق قبل ما تنزل تشتريها.</li>
+      <li>زوّد التوابل شوية بشوية. مش سهل تصلّح أكل زاد فيه الفلفل.</li>
+      <li>لو عجبتك وصفة، اكتبها أو صوّرها — هتحتاجها تاني في نفس الأسبوع.</li>
+    </ul>
+    <p>وابدأ بالكميات اللي عندك فعلًا. الوصفات اللي بتفترض إن عندك كل حاجة في المطبخ هي اللي بتخلي الناس تسيب الطبخ وتطلب أكل من بره.</p>
+  </div>
+
+  <div class="section-head" style="margin-top:18px"><h2>أسئلة عن مطبخي</h2><span class="rule"></span></div>
+  <div class="prose">
+    <p><b>محتاج إنترنت؟</b><br>أيوه، مطبخي بيجيب الأكلات والبدائل من الإنترنت، فمحتاج اتصال عشان تستخدمه.</p>
+    <p><b>بيقولي المقادير؟</b><br>أيوه، كل وصفة معاها طريقة الطبخ خطوة بخطوة. لو المقادير مش واضحة، ابدأ بكمية صغيرة وعدّل.</p>
+    <p><b>فيه أكلات مصرية؟</b><br>فيه أكلات من مطابخ مختلفة، وبيعتمد على المكوّنات اللي بتكتبها انت. لو كتبت مكوّنات المطبخ المصري المعتادة، هتلاقي نتايج قريبة منك.</p>
+    <p><b>بيحفظ الوصفات اللي عجبتني؟</b><br>الوصفات بتفضل متاحة في التطبيق، وبتقدر ترجع لنفس المكوّنات تاني. الأفضل تحفظ اسم الوصفة اللي عجبتك عشان توصلها بسرعة.</p>
+  </div>
+
   <div class="foot">
     <a class="btn-more" href="./">← رجوع لكل البرامج</a><br>
+    <a class="btn-more" href="about">عن الموقع</a> · <a class="btn-more" href="faq">الأسئلة الشائعة</a> · <a class="btn-more" href="privacy">الخصوصية</a> · <a class="btn-more" href="terms">الشروط</a> · <a class="btn-more" href="contact">اتصل بنا</a><br>
     <span>Aslan Store — أصلان ستور</span> · <a class="btn-more" href="dashboard">لوحة التحكم</a><br>
     <span class="sig"><img src="ali-emblem.png" alt="">صانع التطبيق: علي أحمد</span>
   </div>
