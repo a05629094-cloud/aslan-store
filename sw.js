@@ -1,4 +1,4 @@
-const CACHE='aslan-store-v42';
+const CACHE='aslan-store-v43';
 const ASSETS=['./','./index.html','./wird.html','./derasaty.html','./modaty.html','./targemo.html','./melfy.html','./matbakhy.html','./updates.html','./top.html','./tamrini.html','./cairo-arabic.woff2','./creator-badge.png'];
 
 /* الصفحات بتنعملها إعادة توجيه 308 من .html لغير .html.

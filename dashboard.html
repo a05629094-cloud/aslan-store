@@ -790,7 +790,7 @@ window.aslanAdminQS=function(k){
       var v=inp.value.trim();
       if(!v){ msgEl('اكتب الكود الأول.'); return; }
       sha(v).then(function(h){
-        if(h===CODE_HASH){ window.aslanAdminKey=h; s(CODE,h); d(FAILS); d(UNTIL); unlock(); document.dispatchEvent(new Event('aslan-admin')); return; }
+        if(h===CODE_HASH){ s(CODE,h); d(FAILS); d(UNTIL); unlock(); window.aslanAdminKey=h; document.dispatchEvent(new Event('aslan-admin')); return; }
         var f=(parseInt(g(FAILS)||'0',10)||0)+1; s(FAILS,String(f));
         var w=lockFor(f);
         if(w>0){ s(UNTIL,String(Date.now()+w)); showLocked(); }
