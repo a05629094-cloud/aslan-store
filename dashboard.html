@@ -285,8 +285,16 @@ html[data-theme="dark"] .addapp input[type=text],html[data-theme="dark"] .addapp
   <div id="subsList"></div>
 </div>
 <script>
+window.aslanAdminKey=null;
+window.aslanAdminQS=function(k){
+  var ts=String(Date.now());
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode(k+':'+ts)).then(function(b){
+    var h=Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
+    return 'auth='+h+'&ts='+ts;
+  });
+};
 (function(){
-  var EP='https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec', KEY='1f19785a8cbf4aab139c9a52';
+  var EP='https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec';
   var list=document.getElementById('subsList'), empty=document.getElementById('subsEmpty');
   if(!list||!empty) return;
   function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -306,15 +314,20 @@ html[data-theme="dark"] .addapp input[type=text],html[data-theme="dark"] .addapp
         +'</div></div>';
     }).join('');
   }
-  function load(){ fetch(EP+'?key='+encodeURIComponent(KEY),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){ render((d&&d.subs)||[]); }).catch(function(){ empty.hidden=false; empty.textContent='مفيش نت دلوقتي.'; }); }
+  function load(){
+    if(!window.aslanAdminKey){ empty.hidden=false; empty.textContent='افتح اللوحة بالكود الأول.'; return; }
+    aslanAdminQS(aslanAdminKey).then(function(q){ return fetch(EP+'?admin=1&'+q,{cache:'no-store'}); }).then(function(r){ return r.json(); })
+      .then(function(d){ if(d&&d.ok===false){ empty.hidden=false; empty.textContent='الجلسة انتهت، اقفل اللوحة وافتحها تاني بالكود.'; return; } render((d&&d.subs)||[]); })
+      .catch(function(){ empty.hidden=false; empty.textContent='مفيش نت دلوقتي.'; });
+  }
   list.addEventListener('click',function(e){
     var b=e.target;
     while(b&&b!==list&&!(b.className&&String(b.className).indexOf('msbtn')>=0)) b=b.parentNode;
     if(!b||b===list) return;
     var row=b.getAttribute('data-row'), st=b.getAttribute('data-status');
     b.disabled=true; b.textContent='…';
-    var body=new URLSearchParams(); body.set('action','status'); body.set('row',row); body.set('status',st); body.set('key',KEY);
-    fetch(EP,{method:'POST',body:body}).then(function(r){ return r.json(); }).then(function(d){ if(d&&d.ok) load(); else { b.disabled=false; b.textContent=(st==='منشور'?'انشر':'ارفض'); } }).catch(function(){ b.disabled=false; b.textContent=(st==='منشور'?'انشر':'ارفض'); });
+    var body=new URLSearchParams(); body.set('action','status'); body.set('row',row); body.set('status',st);
+    aslanAdminQS(window.aslanAdminKey).then(function(q){ return fetch(EP,{method:'POST',body:body.toString()+'&'+q}); }).then(function(r){ return r.json(); }).then(function(d){ if(d&&d.ok) load(); else { b.disabled=false; b.textContent=(st==='منشور'?'انشر':'ارفض'); } }).catch(function(){ b.disabled=false; b.textContent=(st==='منشور'?'انشر':'ارفض'); });
   });
   load();
 })();
@@ -624,7 +637,7 @@ html[data-theme="dark"] .addapp input[type=text],html[data-theme="dark"] .addapp
 
 <script>
 (function(){
-  var EP='https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec', KEY='1f19785a8cbf4aab139c9a52';
+  var EP='https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec';
   var list=document.getElementById('msgsList'), empty=document.getElementById('msgsEmpty');
   if(!list||!empty) return;
   function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -646,7 +659,9 @@ html[data-theme="dark"] .addapp input[type=text],html[data-theme="dark"] .addapp
     }).join('');
   }
   function load(){
-    fetch(EP+'?key='+encodeURIComponent(KEY),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+    if(!window.aslanAdminKey){ empty.hidden=false; empty.textContent='افتح اللوحة بالكود الأول.'; return; }
+    aslanAdminQS(window.aslanAdminKey).then(function(q){ return fetch(EP+'?admin=1&'+q,{cache:'no-store'}); }).then(function(r){ return r.json(); }).then(function(d){
+      if(d&&d.ok===false){ empty.hidden=false; empty.textContent='الجلسة انتهت، اقفل اللوحة وافتحها تاني بالكود.'; return; }
       var ms=((d&&d.msgs)||[]).filter(function(m){ return m.s!=='done'; });
       render(ms);
     }).catch(function(){ empty.hidden=false; empty.textContent='مفيش نت دلوقتي، جرّب تحديث الصفحة.'; });
@@ -658,8 +673,8 @@ html[data-theme="dark"] .addapp input[type=text],html[data-theme="dark"] .addapp
     var row=b.getAttribute('data-row');
     b.disabled=true; b.textContent='…';
     var body=new URLSearchParams();
-    body.set('action','done'); body.set('row',row); body.set('key',KEY);
-    fetch(EP,{method:'POST',body:body}).then(function(r){ return r.json(); }).then(function(d){
+    body.set('action','done'); body.set('row',row);
+    aslanAdminQS(window.aslanAdminKey).then(function(q){ return fetch(EP,{method:'POST',body:body.toString()+'&'+q}); }).then(function(r){ return r.json(); }).then(function(d){
       if(d&&d.ok){
         var c=b.parentNode; if(c&&c.parentNode) c.parentNode.removeChild(c);
         if(!list.children.length){ empty.hidden=false; empty.textContent='لسه مفيش رسائل ولا اقتراحات.'; }
@@ -672,7 +687,7 @@ html[data-theme="dark"] .addapp input[type=text],html[data-theme="dark"] .addapp
 </template>
 <script>
 (function(){
-  var EP='https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec', KEY='1f19785a8cbf4aab139c9a52';
+  var EP='https://script.google.com/macros/s/AKfycbzfYYatHnmVHJkRcZCi2R8WqXmejKMdIdpw0WelFrcNcTtXkFAgEn06DT3OguX7m61n/exec';
   var CODE='aslan-dash-code', FAILS='aslan-dash-fails', UNTIL='aslan-dash-until';
   var IDLE=5*60*1000, MAXF=5;
   /* بوابة التهيئة: مفيش تصفير من الصفحة. لو الكود اتشال من السيرفر، لازم رمز التهيئة
@@ -699,8 +714,7 @@ html[data-theme="dark"] .addapp input[type=text],html[data-theme="dark"] .addapp
 
   function postDash(h){
     try{
-      var b=new URLSearchParams(); b.set('action','dash'); b.set('hash',h);
-      return fetch(EP,{method:'POST',body:b}).then(function(r){return r.json()}).catch(function(){return {offline:true}});
+      return fetch(EP+'?dash=1',{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return {offline:true}});
     }catch(e){ return Promise.resolve({offline:true}); }
   }
   function dashInfo(){
@@ -774,7 +788,7 @@ html[data-theme="dark"] .addapp input[type=text],html[data-theme="dark"] .addapp
       var v=inp.value.trim();
       if(!v){ msgEl('اكتب الكود الأول.'); return; }
       sha(v).then(function(h){
-        if(h===CODE_HASH){ s(CODE,h); d(FAILS); d(UNTIL); postDash(h); unlock(); return; }
+        if(h===CODE_HASH){ window.aslanAdminKey=h; s(CODE,h); d(FAILS); d(UNTIL); unlock(); return; }
         postDash(h).then(function(r){
           if(r&&r.ok===true){ s(CODE,h); d(FAILS); d(UNTIL); unlock(); return; }
           var f=(parseInt(g(FAILS)||'0',10)||0)+1; s(FAILS,String(f));
