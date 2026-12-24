@@ -320,6 +320,7 @@ window.aslanAdminQS=function(k){
       .then(function(d){ if(d&&d.ok===false){ empty.hidden=false; empty.textContent='الجلسة انتهت، اقفل اللوحة وافتحها تاني بالكود.'; return; } render((d&&d.subs)||[]); })
       .catch(function(){ empty.hidden=false; empty.textContent='مفيش نت دلوقتي.'; });
   }
+  document.addEventListener('aslan-admin', load);
   list.addEventListener('click',function(e){
     var b=e.target;
     while(b&&b!==list&&!(b.className&&String(b.className).indexOf('msbtn')>=0)) b=b.parentNode;
@@ -666,6 +667,7 @@ window.aslanAdminQS=function(k){
       render(ms);
     }).catch(function(){ empty.hidden=false; empty.textContent='مفيش نت دلوقتي، جرّب تحديث الصفحة.'; });
   }
+  document.addEventListener('aslan-admin', load);
   list.addEventListener('click',function(e){
     var b=e.target;
     while(b&&b!==list&&!(b.className&&String(b.className).indexOf('mdone')>=0)) b=b.parentNode;
@@ -788,7 +790,7 @@ window.aslanAdminQS=function(k){
       var v=inp.value.trim();
       if(!v){ msgEl('اكتب الكود الأول.'); return; }
       sha(v).then(function(h){
-        if(h===CODE_HASH){ window.aslanAdminKey=h; s(CODE,h); d(FAILS); d(UNTIL); unlock(); return; }
+        if(h===CODE_HASH){ window.aslanAdminKey=h; s(CODE,h); d(FAILS); d(UNTIL); unlock(); document.dispatchEvent(new Event('aslan-admin')); return; }
         postDash(h).then(function(r){
           if(r&&r.ok===true){ s(CODE,h); d(FAILS); d(UNTIL); unlock(); return; }
           var f=(parseInt(g(FAILS)||'0',10)||0)+1; s(FAILS,String(f));
