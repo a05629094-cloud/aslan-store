@@ -223,7 +223,7 @@ h1,h2,h3,h4{letter-spacing:0;text-wrap:balance}
     </div>
     <div class="actions">
       <a class="btn btn-open" href="https://violingo.pages.dev/">افتح البرنامج</a>
-      <a class="btn btn-install" href="https://aslan-store.pages.dev/downloads/violingo.apk" download="violingo.apk">نزّل للأندرويد (APK)</a>
+      <a class="btn btn-install" data-apk="violingo" data-apk-file="https://aslan-store.pages.dev/downloads/violingo.apk" download="violingo.apk" data-label="نزّل للأندرويد (APK)" data-update-label="تحديث للأندرويد (APK)">نزّل للأندرويد (APK)</a>
       <button class="btn btn-mini" aria-label="مشاركة على واتساب" onclick="aslanShare('ڤيولينجو','https://violingo.pages.dev/',event)">↗</button>
     </div>
   </header>
@@ -490,5 +490,38 @@ function aslanShare(name,url,ev){
 })();
 </script>
 
+
+<script>
+(function(){
+  var KEY='aslan-apk-seen-v2';
+  function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}
+  function write(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+  var seen=read();
+  var links=[].slice.call(document.querySelectorAll('a[data-apk-file]'));
+  links.forEach(function(a){
+    var id=a.getAttribute('data-apk');
+    var url=a.getAttribute('data-apk-file');
+    if(!id||!url) return;
+    var base=a.getAttribute('data-label')||a.textContent;
+    var upd=a.getAttribute('data-update-label')||'تحديث';
+    a.setAttribute('data-label',base);
+    fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){
+      if(!r.ok) return;
+      var tok=r.headers.get('etag')||r.headers.get('last-modified')||'';
+      a.style.display='';
+      if(seen[id] && tok && seen[id]!==tok){
+        a.textContent=upd; a.setAttribute('data-update','1');
+        a.title='فيه نسخة أحدث من اللي نزّلتها';
+      }
+      a.addEventListener('click',function(){
+        var s=read(); s[id]=tok; write(s);
+        if(a.getAttribute('data-update')){
+          a.removeAttribute('data-update'); a.textContent=base; a.removeAttribute('title');
+        }
+      });
+    }).catch(function(){});
+  });
+})();
+</script>
 </body>
 </html>

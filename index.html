@@ -258,7 +258,7 @@ h1,h2,h3{letter-spacing:0;text-wrap:balance}
         </div>
         <div class="actions">
           <a class="btn btn-open" href="https://violingo.pages.dev/" onclick="window.aslanCount&&aslanCount.hit('opens-violingo')">جرّبه</a>
-          <a class="btn btn-install" href="https://violingo.pages.dev/violingo.apk" download="violingo.apk">نزّل APK</a>
+          <a class="btn btn-install" data-apk="violingo" data-apk-file="https://aslan-store.pages.dev/downloads/violingo.apk" download="violingo.apk" data-label="نزّل APK" data-update-label="تحديث">نزّل APK</a>
           <button class="btn btn-mini" aria-label="مشاركة ڤيولينجو على واتساب" onclick="aslanShare('ڤيولينجو','https://violingo.pages.dev/',event)">↗</button>
           <a class="btn-more" href="violingo">التفاصيل ←</a>
         </div>
@@ -310,6 +310,7 @@ h1,h2,h3{letter-spacing:0;text-wrap:balance}
         <div class="actions">
           <a class="btn btn-open" href="https://wird-islam.pages.dev/" onclick="window.aslanCount&&aslanCount.hit('opens-wird')">افتح</a>
           <button class="btn btn-install" data-app="وِرد" data-url="https://wird-islam.pages.dev/">ثبّت</button>
+          <a class="btn btn-install" style="display:none" data-apk="wird" data-apk-file="https://aslan-store.pages.dev/downloads/wird.apk" download="wird.apk" data-label="نزّل APK" data-update-label="تحديث">نزّل APK</a>
           <button class="btn btn-mini" aria-label="مشاركة وِرد على واتساب" onclick="aslanShare('وِرد','https://wird-islam.pages.dev/',event)">↗</button>
           <a class="btn-more" href="wird">التفاصيل ←</a>
         </div>
@@ -327,6 +328,7 @@ h1,h2,h3{letter-spacing:0;text-wrap:balance}
         <div class="actions">
           <a class="btn btn-open" href="https://derasaty.pages.dev/" onclick="window.aslanCount&&aslanCount.hit('opens-derasaty')">افتح</a>
           <button class="btn btn-install" data-app="دراستي" data-url="https://derasaty.pages.dev/">ثبّت</button>
+          <a class="btn btn-install" style="display:none" data-apk="derasaty" data-apk-file="https://aslan-store.pages.dev/downloads/derasaty.apk" download="derasaty.apk" data-label="نزّل APK" data-update-label="تحديث">نزّل APK</a>
           <button class="btn btn-mini" aria-label="مشاركة دراستي على واتساب" onclick="aslanShare('دراستي','https://derasaty.pages.dev/',event)">↗</button>
           <a class="btn-more" href="derasaty">التفاصيل ←</a>
         </div>
@@ -344,6 +346,7 @@ h1,h2,h3{letter-spacing:0;text-wrap:balance}
         <div class="actions">
           <a class="btn btn-open" href="https://modaty.pages.dev/" onclick="window.aslanCount&&aslanCount.hit('opens-modaty')">افتح</a>
           <button class="btn btn-install" data-app="موداتي" data-url="https://modaty.pages.dev/">ثبّت</button>
+          <a class="btn btn-install" style="display:none" data-apk="modaty" data-apk-file="https://aslan-store.pages.dev/downloads/modaty.apk" download="modaty.apk" data-label="نزّل APK" data-update-label="تحديث">نزّل APK</a>
           <button class="btn btn-mini" aria-label="مشاركة موداتي على واتساب" onclick="aslanShare('موداتي','https://modaty.pages.dev/',event)">↗</button>
           <a class="btn-more" href="modaty">التفاصيل ←</a>
         </div>
@@ -361,6 +364,7 @@ h1,h2,h3{letter-spacing:0;text-wrap:balance}
         <div class="actions">
           <a class="btn btn-open" href="https://targemo.pages.dev/" onclick="window.aslanCount&&aslanCount.hit('opens-targemo')">افتح</a>
           <button class="btn btn-install" data-app="ترجمو" data-url="https://targemo.pages.dev/">ثبّت</button>
+          <a class="btn btn-install" style="display:none" data-apk="targemo" data-apk-file="https://aslan-store.pages.dev/downloads/targemo.apk" download="targemo.apk" data-label="نزّل APK" data-update-label="تحديث">نزّل APK</a>
           <button class="btn btn-mini" aria-label="مشاركة ترجمو على واتساب" onclick="aslanShare('ترجمو','https://targemo.pages.dev/',event)">↗</button>
           <a class="btn-more" href="targemo">التفاصيل ←</a>
         </div>
@@ -378,6 +382,7 @@ h1,h2,h3{letter-spacing:0;text-wrap:balance}
         <div class="actions">
           <a class="btn btn-open" href="https://melfy.pages.dev/" onclick="window.aslanCount&&aslanCount.hit('opens-melfy')">افتح</a>
           <button class="btn btn-install" data-app="ملفي" data-url="https://melfy.pages.dev/">ثبّت</button>
+          <a class="btn btn-install" style="display:none" data-apk="melfy" data-apk-file="https://aslan-store.pages.dev/downloads/melfy.apk" download="melfy.apk" data-label="نزّل APK" data-update-label="تحديث">نزّل APK</a>
           <button class="btn btn-mini" aria-label="مشاركة ملفي على واتساب" onclick="aslanShare('ملفي','https://melfy.pages.dev/',event)">↗</button>
           <a class="btn-more" href="melfy">التفاصيل ←</a>
         </div>
@@ -663,5 +668,38 @@ function aslanShare(name,url,ev){
 })();
 </script>
 <script src="./migrate-banner.js?v=1" defer></script>
+
+<script>
+(function(){
+  var KEY='aslan-apk-seen-v2';
+  function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}
+  function write(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+  var seen=read();
+  var links=[].slice.call(document.querySelectorAll('a[data-apk-file]'));
+  links.forEach(function(a){
+    var id=a.getAttribute('data-apk');
+    var url=a.getAttribute('data-apk-file');
+    if(!id||!url) return;
+    var base=a.getAttribute('data-label')||a.textContent;
+    var upd=a.getAttribute('data-update-label')||'تحديث';
+    a.setAttribute('data-label',base);
+    fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){
+      if(!r.ok) return;
+      var tok=r.headers.get('etag')||r.headers.get('last-modified')||'';
+      a.style.display='';
+      if(seen[id] && tok && seen[id]!==tok){
+        a.textContent=upd; a.setAttribute('data-update','1');
+        a.title='فيه نسخة أحدث من اللي نزّلتها';
+      }
+      a.addEventListener('click',function(){
+        var s=read(); s[id]=tok; write(s);
+        if(a.getAttribute('data-update')){
+          a.removeAttribute('data-update'); a.textContent=base; a.removeAttribute('title');
+        }
+      });
+    }).catch(function(){});
+  });
+})();
+</script>
 </body>
 </html>
