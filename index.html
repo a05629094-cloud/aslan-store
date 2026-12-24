@@ -685,6 +685,8 @@ function aslanShare(name,url,ev){
     a.setAttribute('data-label',base);
     fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){
       if(!r.ok) return;
+      var ct=(r.headers.get('content-type')||'').toLowerCase();
+      if(!/android|octet-stream|zip/.test(ct)) return;
       var tok=r.headers.get('etag')||r.headers.get('last-modified')||'';
       a.style.display='';
       if(seen[id] && tok && seen[id]!==tok){
