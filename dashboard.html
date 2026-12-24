@@ -791,13 +791,10 @@ window.aslanAdminQS=function(k){
       if(!v){ msgEl('اكتب الكود الأول.'); return; }
       sha(v).then(function(h){
         if(h===CODE_HASH){ window.aslanAdminKey=h; s(CODE,h); d(FAILS); d(UNTIL); unlock(); document.dispatchEvent(new Event('aslan-admin')); return; }
-        postDash(h).then(function(r){
-          if(r&&r.ok===true){ s(CODE,h); d(FAILS); d(UNTIL); unlock(); return; }
-          var f=(parseInt(g(FAILS)||'0',10)||0)+1; s(FAILS,String(f));
-          var w=lockFor(f);
-          if(w>0){ s(UNTIL,String(Date.now()+w)); showLocked(); }
-          else { showUnlock({text:'كود غلط. فاضل '+(MAXF-f)+' محاولات.'}); }
-        });
+        var f=(parseInt(g(FAILS)||'0',10)||0)+1; s(FAILS,String(f));
+        var w=lockFor(f);
+        if(w>0){ s(UNTIL,String(Date.now()+w)); showLocked(); }
+        else { showUnlock({text:'كود غلط. فاضل '+(MAXF-f)+' محاولات.'}); }
       });
     }
     document.getElementById('lkGo').onclick=go;
